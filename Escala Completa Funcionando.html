@@ -1,0 +1,3240 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala Operacional - Julho 2026 - 2ºSGB/4ºGB</title>
+    <style>
+        /* ===== TODOS OS ESTILOS PERMANECEM IGUAIS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background: #eef2f7;
+            padding: 20px 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
+            padding: 25px 25px 20px 25px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #0b1e3a 0%, #1a3a5c 100%);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+            flex-shrink: 0;
+        }
+
+        .header-left .gov {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            color: #9bb7e0;
+            text-transform: uppercase;
+        }
+
+        .header-left .org {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .header-left .sub {
+            font-size: 12px;
+            font-weight: 300;
+            color: #cbdae9;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 4px 12px 4px 16px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
+        }
+
+        .header-right label {
+            font-weight: 500;
+            font-size: 10px;
+            color: #b8cef0;
+        }
+
+        .header-right input {
+            background: #ffffff;
+            border: none;
+            border-radius: 30px;
+            padding: 3px 8px;
+            font-weight: 600;
+            font-size: 11px;
+            color: #0b1e3a;
+            outline: none;
+            width: 100px;
+            transition: 0.2s;
+        }
+
+        .header-right input:focus {
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.4);
+        }
+
+        .header-right input:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 600;
+            transition: 0.2s;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.02);
+        }
+
+        .btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-salvar {
+            background: #4caf50;
+            border: none;
+        }
+        .btn-salvar:hover {
+            background: #388e3c;
+        }
+
+        .btn-baixar {
+            background: #6a1b9a;
+            border: none;
+        }
+        .btn-baixar:hover {
+            background: #4a148c;
+        }
+
+        .btn-resumo {
+            background: #ffd54f;
+            color: #0b1e3a;
+            border: none;
+        }
+        .btn-resumo:hover {
+            background: #ffca28;
+        }
+
+        .btn-edicao {
+            background: #4caf50;
+            border: none;
+        }
+        .btn-edicao.bloqueado {
+            background: #c62828;
+        }
+        .btn-edicao.bloqueado:hover {
+            background: #b71c1c;
+        }
+
+        .btn-gerenciar {
+            background: #2196f3;
+            border: none;
+        }
+        .btn-gerenciar:hover {
+            background: #1976d2;
+        }
+
+        .btn-print {
+            background: #607d8b;
+            border: none;
+        }
+        .btn-print:hover {
+            background: #455a64;
+        }
+
+        .btn-undo {
+            background: #ff9800;
+            border: none;
+        }
+        .btn-undo:hover {
+            background: #f57c00;
+        }
+        .btn-undo:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-limpar {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 3px 6px;
+        }
+        .btn-limpar:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .resultado-busca {
+            font-size: 10px;
+            color: #ffd54f;
+            font-weight: 500;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        /* ===== TODOS OS DEMAIS ESTILOS PERMANECEM IGUAIS ===== */
+        /* (mantido do arquivo anterior) */
+
+        .modal-senha-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-senha-overlay.active {
+            display: flex;
+        }
+
+        .modal-senha {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 100%;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .modal-senha h3 {
+            color: #0b1e3a;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .modal-senha p {
+            color: #5b6f89;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .modal-senha input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #dfe5ed;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            letter-spacing: 4px;
+            outline: none;
+            transition: 0.2s;
+            margin-bottom: 15px;
+        }
+
+        .modal-senha input:focus {
+            border-color: #0b1e3a;
+        }
+
+        .modal-senha .btn-senha {
+            background: #0b1e3a;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+            margin: 5px;
+        }
+
+        .modal-senha .btn-senha:hover {
+            background: #1a3a5c;
+        }
+
+        .modal-senha .btn-senha.cancelar {
+            background: #e9edf4;
+            color: #1b2f4a;
+        }
+
+        .modal-senha .btn-senha.cancelar:hover {
+            background: #d5dce8;
+        }
+
+        .modal-senha .erro-senha {
+            color: #c62828;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .modal-senha .erro-senha.visible {
+            display: block;
+        }
+
+        .modal-gerenciar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 9998;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-gerenciar-overlay.active {
+            display: flex;
+        }
+
+        .modal-gerenciar {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 750px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .modal-gerenciar h2 {
+            color: #0b1e3a;
+            margin-bottom: 5px;
+            font-size: 22px;
+        }
+
+        .modal-gerenciar .subtitle {
+            color: #5b6f89;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .modal-gerenciar .form-militar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f5f8fc;
+            border-radius: 12px;
+            align-items: center;
+        }
+
+        .modal-gerenciar .form-militar input {
+            flex: 1;
+            min-width: 120px;
+            padding: 8px 12px;
+            border: 2px solid #dfe5ed;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .modal-gerenciar .form-militar input:focus {
+            border-color: #0b1e3a;
+        }
+
+        .modal-gerenciar .form-militar label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: #1b2f4a;
+            cursor: pointer;
+        }
+
+        .modal-gerenciar .form-militar label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .modal-gerenciar .form-militar .btn-add-militar {
+            background: #0b1e3a;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .modal-gerenciar .form-militar .btn-add-militar:hover {
+            background: #1a3a5c;
+        }
+
+        .modal-gerenciar .form-militar .btn-add-militar.edit-mode {
+            background: #ff9800;
+        }
+
+        .modal-gerenciar .form-militar .btn-add-militar.edit-mode:hover {
+            background: #f57c00;
+        }
+
+        .modal-gerenciar .form-militar .btn-cancel-edit {
+            background: #e9edf4;
+            color: #1b2f4a;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+            display: none;
+        }
+
+        .modal-gerenciar .form-militar .btn-cancel-edit:hover {
+            background: #d5dce8;
+        }
+
+        .modal-gerenciar .form-militar .btn-cancel-edit.show {
+            display: inline-block;
+        }
+
+        .modal-gerenciar .lista-militares {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #dfe5ed;
+            border-radius: 12px;
+        }
+
+        .modal-gerenciar .item-militar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 14px;
+            border-bottom: 1px solid #e8ecf2;
+            transition: 0.15s;
+        }
+
+        .modal-gerenciar .item-militar:hover {
+            background: #f5f8fc;
+        }
+
+        .modal-gerenciar .item-militar:last-child {
+            border-bottom: none;
+        }
+
+        .modal-gerenciar .item-militar .info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+
+        .modal-gerenciar .item-militar .info .nome {
+            font-weight: 600;
+            color: #0b1e3a;
+        }
+
+        .modal-gerenciar .item-militar .info .registro {
+            color: #5b6f89;
+        }
+
+        .modal-gerenciar .item-militar .info .motorista-badge {
+            font-size: 16px;
+        }
+
+        .modal-gerenciar .item-militar .acoes {
+            display: flex;
+            gap: 5px;
+        }
+
+        .modal-gerenciar .item-militar .acoes button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .modal-gerenciar .item-militar .acoes .btn-edit-militar:hover {
+            background: #e3f0ff;
+            color: #1976d2;
+        }
+
+        .modal-gerenciar .item-militar .acoes .btn-toggle-motorista:hover {
+            background: #fff8e1;
+            color: #f5a623;
+        }
+
+        .modal-gerenciar .item-militar .acoes .btn-remove-militar:hover {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .modal-gerenciar .btn-fechar-gerenciar {
+            margin-top: 15px;
+            background: #e9edf4;
+            color: #1b2f4a;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+            display: block;
+            width: 100%;
+        }
+
+        .modal-gerenciar .btn-fechar-gerenciar:hover {
+            background: #d5dce8;
+        }
+
+        .modal-gerenciar .sem-militares {
+            text-align: center;
+            color: #5b6f89;
+            padding: 30px;
+            font-style: italic;
+        }
+
+        .modal-gerenciar .senha-protegida {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #5b6f89;
+            font-size: 12px;
+            margin-bottom: 15px;
+            padding: 8px 14px;
+            background: #fff8e1;
+            border-radius: 8px;
+            border: 1px solid #ffe082;
+        }
+
+        .modal-gerenciar .senha-protegida span {
+            font-weight: 600;
+            color: #0b1e3a;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .modal-content h2 {
+            color: #0b1e3a;
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-align: center;
+            border-bottom: 2px solid #e9edf4;
+            padding-bottom: 12px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #5b6f89;
+            transition: 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #c62828;
+        }
+
+        .resumo-tabela {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .resumo-tabela th {
+            background: #0b1e3a;
+            color: #fff;
+            padding: 10px 12px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .resumo-tabela td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e8ecf2;
+        }
+
+        .resumo-tabela tr:hover td {
+            background: #f5f8fc;
+        }
+
+        .resumo-tabela .num-extra {
+            color: #c62828;
+            font-weight: 700;
+        }
+
+        .resumo-tabela .num-ordinario {
+            color: #0b1e3a;
+            font-weight: 600;
+        }
+
+        .resumo-tabela .total {
+            font-weight: 700;
+            background: #f2f5fa;
+        }
+
+        .week-block {
+            margin-bottom: 30px;
+            border: 2px solid #e9edf4;
+            border-radius: 14px;
+            padding: 12px 12px 8px 12px;
+            background: #fafcfe;
+            position: relative;
+        }
+
+        .week-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .week-titulos {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .week-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0b1e3a;
+            background: #e9edf4;
+            padding: 4px 18px;
+            border-radius: 40px;
+            cursor: text;
+            min-width: 150px;
+            display: inline-block;
+        }
+
+        .week-title:focus {
+            background: #fffde7;
+            outline: 2px solid #f5a623;
+        }
+
+        .week-title:empty::before {
+            content: "";
+            display: none;
+        }
+
+        .week-subtitle {
+            font-size: 14px;
+            font-weight: 400;
+            color: #3d5a78;
+            padding: 2px 18px;
+            cursor: text;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .week-subtitle:focus {
+            background: #fffde7;
+            outline: 2px solid #f5a623;
+        }
+
+        .week-subtitle:empty::before {
+            content: "";
+            display: none;
+        }
+
+        .week-legenda {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            padding: 8px 12px;
+            margin-top: 10px;
+            background: #f8faff;
+            border-radius: 10px;
+            border: 1px solid #dfe5ed;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .week-legenda .leg-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #1f3a5a;
+        }
+
+        .week-legenda .leg-cor {
+            width: 20px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1px solid #cdd7e5;
+        }
+
+        .week-legenda .legenda-divider {
+            color: #b0b8c8;
+            font-weight: 300;
+        }
+
+        .week-assinatura {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #d9e0ea;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .week-assinatura .nome {
+            font-weight: 700;
+            font-size: 14px;
+            color: #0b1e3a;
+            cursor: text;
+        }
+
+        .week-assinatura .nome:focus {
+            background: #fffde7;
+            outline: 2px solid #f5a623;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .week-assinatura .cargo {
+            font-weight: 400;
+            font-size: 12px;
+            color: #3d5a78;
+            cursor: text;
+        }
+
+        .week-assinatura .cargo:focus {
+            background: #fffde7;
+            outline: 2px solid #f5a623;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .week-assinatura .linha {
+            width: 200px;
+            height: 2px;
+            background: #0b1e3a;
+            margin: 2px auto 2px auto;
+        }
+
+        .btn-add-semana {
+            background: #0b1e3a;
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+            margin: 10px 0 20px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add-semana:hover {
+            background: #1a3a5c;
+            transform: scale(1.02);
+        }
+
+        .btn-add-semana:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-remover-semana {
+            background: transparent;
+            color: #c62828;
+            border: 1px solid #c62828;
+            padding: 4px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.2s;
+            opacity: 0.3;
+        }
+
+        .btn-remover-semana:hover {
+            background: #c62828;
+            color: #fff;
+            opacity: 1;
+        }
+
+        .btn-remover-semana:disabled {
+            opacity: 0.15;
+            cursor: not-allowed;
+        }
+
+        .btn-remover-semana:disabled:hover {
+            background: transparent;
+            color: #c62828;
+            opacity: 0.15;
+        }
+
+        .week-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #dfe5ed;
+            background: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            min-width: 850px;
+        }
+
+        th {
+            background: #f2f5fa;
+            color: #1b2f4a;
+            font-weight: 700;
+            padding: 10px 6px;
+            text-align: center;
+            border-bottom: 2px solid #ccd5e2;
+            font-size: 12.5px;
+            cursor: text;
+            min-height: 38px;
+        }
+
+        th:first-child {
+            text-align: left;
+            padding-left: 14px;
+            min-width: 140px;
+            width: 180px;
+        }
+
+        th:focus {
+            background: #fffde7;
+            outline: 2px solid #f5a623;
+        }
+
+        th:empty::before {
+            content: "";
+            display: none;
+        }
+
+        td {
+            padding: 8px 4px;
+            text-align: center;
+            border-bottom: 1px solid #e8ecf2;
+            vertical-align: middle;
+            background-color: #ffffff;
+            min-height: 38px;
+            cursor: text;
+        }
+
+        td:first-child {
+            text-align: left;
+            padding-left: 14px;
+            font-weight: 600;
+            color: #0b1e3a;
+            background: #fafcfe;
+            cursor: text;
+            min-width: 150px;
+        }
+
+        td:first-child:focus {
+            background: #fffde7;
+            outline: 2px solid #f5a623;
+        }
+
+        td:first-child:empty::before {
+            content: "";
+            display: none;
+        }
+
+        .guarnicao-fiscal-funcao {
+            background: #d0e4ff !important;
+            border-left: 4px solid #3b7bb7;
+        }
+
+        .guarnicao-abts-funcao {
+            background: #d0ebdb !important;
+            border-left: 4px solid #2e7d5e;
+        }
+
+        .guarnicao-abs-funcao {
+            background: #ffecb3 !important;
+            border-left: 4px solid #f5a623;
+        }
+
+        .guarnicao-ur-funcao {
+            background: #e8d5ed !important;
+            border-left: 4px solid #7b1fa2;
+        }
+
+        .guarnicao-outros-funcao {
+            background: #fafcfe !important;
+            border-left: 4px solid #b0b8c8;
+        }
+
+        .weekend {
+            background: #f5f8fc !important;
+        }
+
+        .weekend-header {
+            color: #b22234;
+            font-weight: 700;
+        }
+
+        .celula-editavel {
+            position: relative;
+            min-height: 38px;
+            border-radius: 4px;
+            transition: 0.15s;
+            line-height: 1.4;
+        }
+
+        .celula-editavel:hover {
+            box-shadow: inset 0 0 0 2px #b0c8e8;
+        }
+
+        .celula-editavel:focus {
+            background: #fffde7 !important;
+            box-shadow: inset 0 0 0 2px #f5a623;
+            outline: none;
+        }
+
+        .celula-editavel:empty::before {
+            content: "";
+            display: none;
+        }
+
+        .celula-bloqueada {
+            cursor: default !important;
+        }
+
+        .celula-bloqueada:hover {
+            box-shadow: none !important;
+        }
+
+        .celula-bloqueada:focus {
+            background: inherit !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+
+        .guarnicao-fiscal {
+            background: #e3f0ff !important;
+        }
+        .guarnicao-fiscal:hover {
+            background: #d0e4ff !important;
+        }
+
+        .guarnicao-abts {
+            background: #e6f5ec !important;
+        }
+        .guarnicao-abts:hover {
+            background: #d0ebdb !important;
+        }
+
+        .guarnicao-abs {
+            background: #fff8e1 !important;
+        }
+        .guarnicao-abs:hover {
+            background: #ffecb3 !important;
+        }
+
+        .guarnicao-ur {
+            background: #f3e5f5 !important;
+        }
+        .guarnicao-ur:hover {
+            background: #e8d5ed !important;
+        }
+
+        .servico-extra {
+            color: #c62828 !important;
+            font-weight: 700;
+        }
+
+        .destaque-busca {
+            background: #ffcdd2 !important;
+            border-radius: 4px;
+            box-shadow: inset 0 0 0 2px #ef5350 !important;
+        }
+
+        .destaque-busca * {
+            color: #b71c1c !important;
+        }
+
+        .destaque-busca.guarnicao-fiscal,
+        .destaque-busca.guarnicao-abts,
+        .destaque-busca.guarnicao-abs,
+        .destaque-busca.guarnicao-ur {
+            background: #ffcdd2 !important;
+        }
+
+        .linha-actions {
+            display: none;
+            position: absolute;
+            right: -2px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            padding: 2px 4px;
+            z-index: 10;
+            white-space: nowrap;
+            border: 1px solid #dfe5ed;
+        }
+
+        .tr-linha {
+            position: relative;
+        }
+
+        .tr-linha:hover .linha-actions {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .btn-acao-linha {
+            background: transparent;
+            border: none;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5b6f89;
+        }
+
+        .btn-acao-linha:hover {
+            background: #e9edf4;
+        }
+
+        .btn-acao-linha.add {
+            color: #2e7d5e;
+        }
+
+        .btn-acao-linha.add:hover {
+            background: #e6f5ec;
+            color: #1b5e3a;
+        }
+
+        .btn-acao-linha.remove {
+            color: #c62828;
+        }
+
+        .btn-acao-linha.remove:hover {
+            background: #ffebee;
+            color: #b71c1c;
+        }
+
+        .btn-acao-linha:disabled {
+            opacity: 0.2;
+            cursor: not-allowed;
+        }
+
+        .btn-acao-linha:disabled:hover {
+            background: transparent;
+        }
+
+        .td-actions {
+            width: 20px;
+            padding: 4px 2px;
+            background: transparent !important;
+            border-bottom: 1px solid #e8ecf2;
+            position: relative;
+            vertical-align: middle;
+        }
+
+        .autocomplete-list {
+            position: absolute;
+            background: #ffffff;
+            border: 1px solid #dfe5ed;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            min-width: 200px;
+            display: none;
+        }
+
+        .autocomplete-item {
+            padding: 6px 14px;
+            cursor: pointer;
+            font-size: 12px;
+            border-bottom: 1px solid #f2f5fa;
+            transition: 0.15s;
+        }
+
+        .autocomplete-item:hover {
+            background: #e3f0ff;
+        }
+
+        .autocomplete-item .nome-militar {
+            font-weight: 600;
+            color: #0b1e3a;
+        }
+
+        .autocomplete-item .registro-militar {
+            color: #5b6f89;
+            font-size: 11px;
+        }
+
+        .autocomplete-item .motorista-icon {
+            font-size: 14px;
+            margin-left: 6px;
+        }
+
+        .indicators {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 40px;
+            background: #f8faff;
+            border-radius: 14px;
+            padding: 14px 24px;
+            margin: 10px 0 18px 0;
+            border: 1px solid #dfe5ed;
+            align-items: center;
+        }
+
+        .ind-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+        }
+
+        .ind-item .num {
+            font-weight: 700;
+            font-size: 18px;
+            color: #0b1e3a;
+            background: #e9edf4;
+            padding: 0 14px;
+            border-radius: 30px;
+            line-height: 30px;
+        }
+
+        .badge-extra {
+            background: #c62828;
+            color: #fff;
+            padding: 0 14px;
+            border-radius: 30px;
+            line-height: 26px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .badge-folga {
+            background: #2e7d5e;
+            color: #fff;
+            padding: 0 14px;
+            border-radius: 30px;
+            line-height: 26px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .legenda-principal {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            padding: 14px 0 6px 0;
+            border-top: 1px solid #dfe5ed;
+            margin-top: 6px;
+            align-items: center;
+        }
+
+        .leg-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #1f3a5a;
+        }
+
+        .leg-cor {
+            width: 28px;
+            height: 22px;
+            border-radius: 4px;
+            border: 1px solid #cdd7e5;
+        }
+
+        .legenda-divider {
+            color: #b0b8c8;
+            font-weight: 300;
+        }
+
+        .assinatura-principal {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 2px solid #d9e0ea;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .assinatura-principal .nome {
+            font-weight: 700;
+            font-size: 16px;
+            color: #0b1e3a;
+            cursor: text;
+        }
+
+        .assinatura-principal .nome:focus {
+            background: #fffde7;
+            outline: 2px solid #f5a623;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .assinatura-principal .cargo {
+            font-weight: 400;
+            font-size: 14px;
+            color: #3d5a78;
+            cursor: text;
+        }
+
+        .assinatura-principal .cargo:focus {
+            background: #fffde7;
+            outline: 2px solid #f5a623;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .assinatura-principal .linha {
+            width: 240px;
+            height: 2px;
+            background: #0b1e3a;
+            margin: 4px auto 2px auto;
+        }
+
+        /* ============================================================ */
+        /* ===== IMPRESSÃO ===== */
+        /* ============================================================ */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+                margin: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 15px 20px;
+                border-radius: 0;
+                max-width: 100%;
+            }
+
+            .header-right input,
+            .header-right .btn,
+            .header-right label,
+            .header-right .resultado-busca,
+            .btn-add-semana,
+            .btn-remover-semana,
+            .week-actions,
+            .linha-actions,
+            .autocomplete-list,
+            .td-actions,
+            th:last-child {
+                display: none !important;
+            }
+
+            .header {
+                background: #0b1e3a !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                border-radius: 0;
+                padding: 10px 20px;
+                margin-bottom: 10px;
+            }
+
+            .tr-linha:hover .linha-actions {
+                display: none !important;
+            }
+
+            .indicators {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                break-inside: avoid;
+                margin-bottom: 10px;
+                page-break-after: avoid;
+            }
+
+            .indicators .ind-item:nth-child(4) {
+                display: none !important;
+            }
+
+            .badge-extra,
+            .badge-folga,
+            .leg-cor,
+            .guarnicao-fiscal,
+            .guarnicao-abts,
+            .guarnicao-abs,
+            .guarnicao-ur,
+            .guarnicao-fiscal-funcao,
+            .guarnicao-abts-funcao,
+            .guarnicao-abs-funcao,
+            .guarnicao-ur-funcao,
+            .weekend,
+            .destaque-busca {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .celula-editavel:hover {
+                box-shadow: none !important;
+            }
+            .celula-editavel:focus {
+                background: inherit !important;
+                box-shadow: none !important;
+            }
+
+            .week-block {
+                page-break-after: always;
+                page-break-inside: avoid;
+                border: 1px solid #ccd5e2;
+                border-radius: 8px;
+                padding: 10px 12px;
+                margin-bottom: 0;
+                background: #ffffff;
+                break-inside: avoid;
+            }
+
+            .week-block:first-child {
+                page-break-before: auto;
+                page-break-after: always;
+            }
+
+            .week-block:last-child {
+                page-break-after: auto;
+            }
+
+            .week-title {
+                background: #e9edf4 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .week-subtitle {
+                color: #3d5a78;
+            }
+
+            .week-legenda {
+                background: #f8faff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                border: 1px solid #dfe5ed;
+            }
+
+            .week-assinatura {
+                border-top: 1px solid #d9e0ea;
+            }
+
+            .week-assinatura .linha {
+                background: #0b1e3a !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .modal-overlay,
+            .modal-senha-overlay,
+            .modal-gerenciar-overlay {
+                display: none !important;
+            }
+
+            .legenda-principal,
+            .assinatura-principal {
+                display: none !important;
+            }
+
+            table {
+                font-size: 10px;
+            }
+
+            th {
+                font-size: 10px;
+                padding: 4px;
+            }
+
+            td {
+                padding: 4px 3px;
+                min-height: 24px;
+            }
+
+            td:first-child {
+                padding-left: 6px;
+                font-size: 10px;
+            }
+
+            .celula-editavel {
+                min-height: 24px;
+            }
+
+            .indicators .num {
+                font-size: 14px;
+                line-height: 22px;
+                padding: 0 8px;
+            }
+
+            .indicators {
+                padding: 8px 14px;
+                gap: 8px 16px;
+            }
+
+            .week-legenda .leg-cor {
+                width: 14px;
+                height: 12px;
+            }
+
+            .week-legenda {
+                font-size: 10px;
+                padding: 4px 8px;
+                gap: 4px 10px;
+            }
+
+            .week-assinatura .nome {
+                font-size: 12px;
+            }
+
+            .week-assinatura .cargo {
+                font-size: 10px;
+            }
+
+            .week-assinatura .linha {
+                width: 140px;
+            }
+        }
+
+        /* ============================================================ */
+        /* ===== RESPONSIVO ===== */
+        /* ============================================================ */
+        @media (max-width: 700px) {
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 14px 18px;
+            }
+            .header-right {
+                justify-content: center;
+                flex-wrap: wrap;
+                border-radius: 30px;
+                padding: 6px 12px;
+            }
+            .header-right input {
+                width: 100px;
+            }
+            .indicators {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            .week-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .linha-actions {
+                right: 0;
+            }
+            .modal-content,
+            .modal-gerenciar {
+                padding: 14px;
+                margin: 10px;
+            }
+            .modal-gerenciar .form-militar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .modal-gerenciar .form-militar label {
+                justify-content: center;
+            }
+            .week-legenda {
+                font-size: 10px;
+                gap: 4px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-right input {
+                width: 70px;
+                font-size: 9px;
+                padding: 2px 4px;
+            }
+            .btn {
+                font-size: 8px;
+                padding: 2px 6px;
+            }
+            .header-left .org {
+                font-size: 14px;
+            }
+            .header-left .sub {
+                font-size: 10px;
+            }
+            .header-left .gov {
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="appContainer">
+
+    <!-- ===== CABEÇALHO ===== -->
+    <div class="header">
+        <div class="header-left">
+            <div class="gov" contenteditable="true">Governo do Estado do Rio Grande do Norte</div>
+            <div class="org" contenteditable="true">Corpo de Bombeiros Militar</div>
+            <div class="sub" contenteditable="true">Comando Operacional – 2º SGB / 4º GB – Currais Novos</div>
+        </div>
+        <div class="header-right">
+            <label for="buscaInput">🔍</label>
+            <input type="text" id="buscaInput" placeholder="Nome...">
+            <button class="btn btn-limpar" onclick="limparBusca()" title="Limpar busca">✕</button>
+            <span class="resultado-busca" id="resultadoBusca">🔍</span>
+            <button class="btn btn-undo" id="btnUndo" onclick="desfazer()" disabled="" title="Ctrl+Z para desfazer">↩ Desfazer</button>
+            <button class="btn btn-resumo" onclick="abrirResumo()" title="Resumo mensal">📊 Resumo</button>
+            <button class="btn btn-edicao" id="btnEdicao" onclick="toggleEdicao()" title="Bloquear/Desbloquear edição">🔒 Bloquear</button>
+            <button class="btn btn-gerenciar" onclick="abrirGerenciar()" title="Gerenciar militares">👤 Militares</button>
+            <button class="btn btn-salvar" onclick="salvarDados()" title="Salvar no navegador" style="background: rgb(56, 142, 60);">✅</button>
+            <button class="btn btn-baixar" onclick="baixarHTML()" title="Baixar HTML completo">📥 Baixar HTML</button>
+            <button class="btn btn-print" onclick="window.print()" title="Imprimir">🖨️ Imprimir</button>
+        </div>
+    </div>
+
+    <!-- ===== MODAL SENHA ===== -->
+    <div class="modal-senha-overlay" id="modalSenha">
+        <div class="modal-senha">
+            <h3>🔐 Desbloquear Edição</h3>
+            <p>Digite a senha para permitir edição da escala.</p>
+            <input type="password" id="inputSenha" placeholder="Digite a senha" maxlength="10">
+            <div>
+                <button class="btn-senha" onclick="validarSenha()">✅ Desbloquear</button>
+                <button class="btn-senha cancelar" onclick="fecharModalSenha()">Cancelar</button>
+            </div>
+            <div class="erro-senha" id="erroSenha">❌ Senha incorreta! Tente novamente.</div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL GERENCIAR MILITARES ===== -->
+    <div class="modal-gerenciar-overlay" id="modalGerenciar">
+        <div class="modal-gerenciar">
+            <button class="modal-close" onclick="fecharGerenciar()">×</button>
+            <h2>👤 Gerenciar Militares</h2>
+            <p class="subtitle">Adicione, edite ou remova militares da lista de auto-completar.</p>
+            
+            <div class="senha-protegida">
+                🔒 Esta função é protegida por senha. Digite a senha <span>2133423</span> para acessar.
+            </div>
+
+            <div class="form-militar">
+                <input type="text" id="inputNomeMilitar" placeholder="Nome do militar">
+                <input type="text" id="inputRegistroMilitar" placeholder="Registro (ex: 123.456-7)">
+                <label>
+                    <input type="checkbox" id="inputMotorista"> 🚒 Motorista
+                </label>
+                <button class="btn-add-militar" id="btnAddMilitar" onclick="adicionarMilitar()">➕ Adicionar</button>
+                <button class="btn-cancel-edit" id="btnCancelEdit" onclick="cancelarEdicao()">✕ Cancelar</button>
+            </div>
+
+            <div class="lista-militares" id="listaMilitaresContainer">
+                <!-- Preenchido pelo JavaScript -->
+            </div>
+
+            <button class="btn-fechar-gerenciar" onclick="fecharGerenciar()">Fechar</button>
+        </div>
+    </div>
+
+    <!-- ===== MODAL RESUMO ===== -->
+    <div class="modal-overlay" id="modalResumo">
+        <div class="modal-content">
+            <button class="modal-close" onclick="fecharResumo()">×</button>
+            <h2>📊 Resumo Mensal - Serviços por Militar</h2>
+            <div id="resumoConteudo">
+                <!-- Preenchido pelo JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SEMANAS ===== -->
+    <div id="semanasContainer"><div class="week-block" data-index="0"><div class="week-header"><div class="week-titulos"><div class="week-title" contenteditable="true">SEMANA 1</div><div class="week-subtitle" contenteditable="true">29 de junho – 05 de julho de 2026</div></div><div class="week-actions"><button class="btn-remover-semana" title="Remover semana">✕</button></div></div><div class="table-wrap"><table><thead><tr><th contenteditable="true">FUNÇÃO</th><th contenteditable="true">SEG 29</th><th contenteditable="true">TER 30</th><th contenteditable="true">QUA 01</th><th contenteditable="true">QUI 02</th><th contenteditable="true">SEX 03</th><th contenteditable="true" class="weekend-header">SÁB 04</th><th contenteditable="true" class="weekend-header">DOM 05</th><th style="width: 30px; background: transparent; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; padding: 0px;"></th></tr></thead><tbody><tr class="tr-linha"><td contenteditable="true" class="guarnicao-fiscal-funcao">Fisc. de Operações</td><td class="celula-editavel guarnicao-fiscal" contenteditable="true"></td><td class="celula-editavel guarnicao-fiscal" contenteditable="true"></td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º TEN. TERTULIANO¹¹<br>223.904-3</td><td class="celula-editavel guarnicao-fiscal" contenteditable="true">2º SGT FLÁVIO<br>196.604-9</td><td class="celula-editavel guarnicao-fiscal" contenteditable="true">2º SGT FLÁVIO<br>196.604-9</td><td class="celula-editavel guarnicao-fiscal weekend" contenteditable="true">1º SGT DE BRITO<br>169.663-7</td><td class="celula-editavel guarnicao-fiscal weekend" contenteditable="true">1º SGT DE BRITO<br>169.663-7</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">CMT GU ABTS</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true">1º SGT ROGÉRIO<br>156.973-2</td><td class="celula-editavel" contenteditable="true">2º SGT ERIVANDE<br>196.724-0</td><td class="celula-editavel" contenteditable="true">3ºSGT PINHEIRO<br>203.221-0</td><td class="celula-editavel weekend" contenteditable="true">SD RENAN<br>241.497-0</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD RENAN¹<br>241.497-0</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-abts-funcao">Cond. VTR–ABTS 01</td><td class="celula-editavel guarnicao-abts" contenteditable="true"></td><td class="celula-editavel guarnicao-abts" contenteditable="true"></td><td class="celula-editavel guarnicao-abts" contenteditable="true">SD V RIBEIRO<br>241.648-4</td><td class="celula-editavel guarnicao-abts" contenteditable="true">2º SGT LUZIMARIO<br>196.713-4</td><td class="celula-editavel guarnicao-abts" contenteditable="true">3ºSGT JOSÉ AUDAIR<br>202.141-2</td><td class="celula-editavel guarnicao-abts weekend" contenteditable="true">3ºSGT JOSÉ AUDAIR<br>202.141-2</td><td class="celula-editavel guarnicao-abts weekend" contenteditable="true">SD V RIBEIRO<br>241.648-4</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. Comb. a Incêndio</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel servico-extra" contenteditable="true">1º SGT DE BRITO¹<br>169.663-7</td><td class="celula-editavel" contenteditable="true">CB MIRANDA<br>224.213-3</td><td class="celula-editavel" contenteditable="true">2º SGT ERIVANDE<br>196.724-0</td><td class="celula-editavel weekend" contenteditable="true">2º SGT CORTEZ<br>203.094-2</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD LEONILDO¹<br>243.314-1</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-abs-funcao">Condutor ABS</td><td class="celula-editavel guarnicao-abs" contenteditable="true"></td><td class="celula-editavel guarnicao-abs" contenteditable="true"></td><td class="celula-editavel guarnicao-abs servico-extra" contenteditable="true">2º SGT CUNHA¹<br>196.624-3</td><td class="celula-editavel guarnicao-abs" contenteditable="true">3ºSGT JOSÉ AUDAIR<br>202.141-2</td><td class="celula-editavel guarnicao-abs" contenteditable="true">SD V RIBEIRO<br>241.648-4</td><td class="celula-editavel guarnicao-abs weekend" contenteditable="true">2º SGT FLÁVIO<br>196.604-9</td><td class="celula-editavel guarnicao-abs weekend" contenteditable="true">SD EDSON<br>241.662-0</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Nova Função</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel servico-extra" contenteditable="true">SD RENAN¹
+<br>241.497-0</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel weekend" contenteditable="true"></td><td class="celula-editavel weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-ur-funcao">Cond. VTR – UR 11</td><td class="celula-editavel guarnicao-ur" contenteditable="true"></td><td class="celula-editavel guarnicao-ur" contenteditable="true"></td><td class="celula-editavel guarnicao-ur" contenteditable="true">2º SGT ERIVANDE<br>196.724-0</td><td class="celula-editavel guarnicao-ur servico-extra" contenteditable="true">SD GILVAN¹<br>243.285-4</td><td class="celula-editavel guarnicao-ur" contenteditable="true">SD GILVAN<br>243.285-4</td><td class="celula-editavel guarnicao-ur weekend" contenteditable="true">SD V RIBEIRO<br>241.648-4</td><td class="celula-editavel guarnicao-ur weekend servico-extra" contenteditable="true">SD GILVAN¹<br>243.285-4</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. de Resgate</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true">SD EDSON<br>241.662-0</td><td class="celula-editavel" contenteditable="true">SD LEONILDO<br>243.314-1</td><td class="celula-editavel" contenteditable="true">SD ELI<br>241.687-5</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD EDSON¹<br>241.662-0</td><td class="celula-editavel weekend" contenteditable="true">SD AZEVEDO<br>243.290-0</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. de Resgate</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel servico-extra" contenteditable="true">SD AZEVEDO¹<br>243.290-0</td><td class="celula-editavel" contenteditable="true">SD ALVES<br>135.078-1</td><td class="celula-editavel" contenteditable="true">SD GONÇALVES<br>248.448-0</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD ALVES¹<br>135.078-1</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD ALVES¹<br>135.078-1</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr></tbody></table></div><div class="week-legenda">
+                <span class="leg-item"><span class="leg-cor" style="background:#e3f0ff; border-color:#3b7bb7;"></span> Fiscal</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#e6f5ec; border-color:#2e7d5e;"></span> ABTS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#fff8e1; border-color:#f5a623;"></span> ABS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#f3e5f5; border-color:#7b1fa2;"></span> UR</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span style="color:#c62828; font-weight:700;">🔴 Texto vermelho</span> = Extra (¹ ou ¹¹)</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffcdd2; border-color:#ef5350; border-width:2px;"></span> Busca ativa</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffffff; border-color:#b0b8c8;"></span> Demais funções</span>
+            </div><div class="week-assinatura">
+                <div class="linha"></div>
+                <div class="nome" contenteditable="true">Thiago Alexandre Tertuliano da Cunha – 1º Ten. QOCBM</div>
+                <div class="cargo" contenteditable="true">Comandante - 2º SGB / 4º GB - Currais Novos</div>
+            </div></div><div class="week-block" data-index="1"><div class="week-header"><div class="week-titulos"><div class="week-title" contenteditable="true">SEMANA 2</div><div class="week-subtitle" contenteditable="true">06 – 12 de julho de 2026</div></div><div class="week-actions"><button class="btn-remover-semana" title="Remover semana">✕</button></div></div><div class="table-wrap"><table><thead><tr><th contenteditable="true">FUNÇÃO</th><th contenteditable="true">SEG 06</th><th contenteditable="true">TER 07</th><th contenteditable="true">QUA 08</th><th contenteditable="true">QUI 09</th><th contenteditable="true">SEX 10</th><th contenteditable="true" class="weekend-header">SÁB 11</th><th contenteditable="true" class="weekend-header">DOM 12</th><th style="width: 30px; background: transparent; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; padding: 0px;"></th></tr></thead><tbody><tr class="tr-linha"><td contenteditable="true" class="guarnicao-fiscal-funcao">Fisc. de Operações</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º SGT ROGÉRIO¹<br>156.973-2</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º TEN. TERTULIANO¹¹<br>223.904-3</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º TEN. TERTULIANO¹¹<br>223.904-3</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º TEN. TERTULIANO¹¹<br>223.904-3</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">2º SGT CUNHA¹<br>196.624-3</td><td class="celula-editavel guarnicao-fiscal weekend" contenteditable="true">3ºSGT PINHEIRO<br>203.221-0</td><td class="celula-editavel guarnicao-fiscal weekend servico-extra" contenteditable="true">1º SGT ROGÉRIO¹<br>156.973-2</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">CMT GU ABTS</td><td class="celula-editavel servico-extra" contenteditable="true">2º SGT CUNHA¹<br>196.624-3</td><td class="celula-editavel" contenteditable="true">3ºSGT PINHEIRO<br>203.221-0</td><td class="celula-editavel servico-extra" contenteditable="true">1º SGT ROGÉRIO¹<br>156.973-2</td><td class="celula-editavel servico-extra" contenteditable="true">1º SGT ROGÉRIO¹<br>156.973-2</td><td class="celula-editavel" contenteditable="true">CB MIRANDA<br>224.213-3</td><td class="celula-editavel weekend" contenteditable="true">SD ELI<br>241.687-5</td><td class="celula-editavel weekend" contenteditable="true">1º SGT DE BRITO<br>169.663-7</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-abts-funcao">Cond. VTR–ABTS 01</td><td class="celula-editavel guarnicao-abts" contenteditable="true">2º SGT LUZIMARIO<br>196.713-4</td><td class="celula-editavel guarnicao-abts servico-extra" contenteditable="true">2º SGT ERIVANDE¹<br>196.724-0</td><td class="celula-editavel guarnicao-abts servico-extra" contenteditable="true">2º SGT LUZIMARIO¹<br>196.713-4</td><td class="celula-editavel guarnicao-abts servico-extra" contenteditable="true">2º SGT LUZIMARIO¹<br>196.713-4</td><td class="celula-editavel guarnicao-abts" contenteditable="true">2º SGT LUZIMARIO<br>196.713-4</td><td class="celula-editavel guarnicao-abts weekend" contenteditable="true">3ºSGT AUDAIR<br>201.523-4</td><td class="celula-editavel guarnicao-abts weekend" contenteditable="true">3ºSGT AUDAIR<br>201.523-4</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. Comb. a Incêndio</td><td class="celula-editavel" contenteditable="true">CB MIRANDA<br>224.213-3</td><td class="celula-editavel servico-extra" contenteditable="true">SD AZEVEDO¹<br>243.290-0</td><td class="celula-editavel" contenteditable="true">2º SGT CORTEZ<br>203.094-2</td><td class="celula-editavel servico-extra" contenteditable="true">1º SGT DE BRITO¹<br>169.663-7</td><td class="celula-editavel servico-extra" contenteditable="true">SD EDSON¹<br>241.662-0</td><td class="celula-editavel weekend" contenteditable="true">SD GONÇALVES<br>248.448-0</td><td class="celula-editavel weekend" contenteditable="true">2º SGT CORTEZ<br>203.094-2</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-abs-funcao">Condutor ABS</td><td class="celula-editavel guarnicao-abs" contenteditable="true">SD AZEVEDO<br>243.290-0</td><td class="celula-editavel guarnicao-abs servico-extra" contenteditable="true">2º SGT FLÁVIO¹<br>196.604-9</td><td class="celula-editavel guarnicao-abs servico-extra" contenteditable="true">2º SGT FLÁVIO¹<br>196.604-9</td><td class="celula-editavel guarnicao-abs servico-extra" contenteditable="true">2º SGT FLÁVIO¹<br>196.604-9</td><td class="celula-editavel guarnicao-abs" contenteditable="true">3ºSGT AUDAIR<br>201.523-4</td><td class="celula-editavel guarnicao-abs weekend servico-extra" contenteditable="true">2º SGT FLÁVIO¹<br>196.604-9</td><td class="celula-editavel guarnicao-abs weekend" contenteditable="true">SD RENAN<br>241.497-0</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Nova Função</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true">SD ELI<br>&nbsp;241.687-5</td><td class="celula-editavel servico-extra" contenteditable="true">SD ALVES¹
+<br>135.078-1</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD RENAN¹
+<br>241.497-0</td><td class="celula-editavel weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-ur-funcao">Cond. VTR – UR 11</td><td class="celula-editavel guarnicao-ur servico-extra" contenteditable="true">SD GILVAN¹<br>243.285-4</td><td class="celula-editavel guarnicao-ur" contenteditable="true">SD GILVAN<br>243.285-4</td><td class="celula-editavel guarnicao-ur servico-extra" contenteditable="true">2º SGT ERIVANDE¹<br>196.724-0</td><td class="celula-editavel guarnicao-ur" contenteditable="true">2º SGT CUNHA<br>196.624-3</td><td class="celula-editavel guarnicao-ur servico-extra" contenteditable="true">SD GILVAN¹<br>243.285-4</td><td class="celula-editavel guarnicao-ur weekend" contenteditable="true">SD GILVAN<br>243.285-4</td><td class="celula-editavel guarnicao-ur weekend servico-extra" contenteditable="true">2º SGT FLÁVIO¹<br>196.604-9</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. de Resgate</td><td class="celula-editavel" contenteditable="true">SD LEONILDO<br>243.314-1</td><td class="celula-editavel" contenteditable="true">SD GONÇALVES<br>248.448-0</td><td class="celula-editavel" contenteditable="true">SD RENAN<br>241.497-0</td><td class="celula-editavel" contenteditable="true">SD EDSON<br>241.662-0</td><td class="celula-editavel" contenteditable="true">SD LEONILDO<br>243.314-1</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD LEONILDO¹<br>243.314-1</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD AZEVEDO¹<br>243.290-0</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. de Resgate</td><td class="celula-editavel" contenteditable="true">SD ALVES<br>135.078-1</td><td class="celula-editavel servico-extra" contenteditable="true">SD LEONILDO¹<br>243.314-1</td><td class="celula-editavel servico-extra" contenteditable="true">SD EDSON¹<br>241.662-0</td><td class="celula-editavel servico-extra" contenteditable="true">SD LEONILDO¹<br>243.314-1</td><td class="celula-editavel" contenteditable="true">SD ALVES<br>135.078-1</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD ALVES¹<br>135.078-1</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD ALVES¹<br>135.078-1</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr></tbody></table></div><div class="week-legenda">
+                <span class="leg-item"><span class="leg-cor" style="background:#e3f0ff; border-color:#3b7bb7;"></span> Fiscal</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#e6f5ec; border-color:#2e7d5e;"></span> ABTS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#fff8e1; border-color:#f5a623;"></span> ABS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#f3e5f5; border-color:#7b1fa2;"></span> UR</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span style="color:#c62828; font-weight:700;">🔴 Texto vermelho</span> = Extra (¹ ou ¹¹)</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffcdd2; border-color:#ef5350; border-width:2px;"></span> Busca ativa</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffffff; border-color:#b0b8c8;"></span> Demais funções</span>
+            </div><div class="week-assinatura">
+                <div class="linha"></div>
+                <div class="nome" contenteditable="true">Thiago Alexandre Tertuliano da Cunha – 1º Ten. QOCBM</div>
+                <div class="cargo" contenteditable="true">Comandante - 2º SGB / 4º GB - Currais Novos</div>
+            </div></div><div class="week-block" data-index="2"><div class="week-header"><div class="week-titulos"><div class="week-title" contenteditable="true">SEMANA 3</div><div class="week-subtitle" contenteditable="true">13 – 19 de julho de 2026</div></div><div class="week-actions"><button class="btn-remover-semana" title="Remover semana">✕</button></div></div><div class="table-wrap"><table><thead><tr><th contenteditable="true">FUNÇÃO</th><th contenteditable="true">SEG 13</th><th contenteditable="true">TER 14</th><th contenteditable="true">QUA 15</th><th contenteditable="true">QUI 16</th><th contenteditable="true">SEX 17</th><th contenteditable="true" class="weekend-header">SÁB 18</th><th contenteditable="true" class="weekend-header">DOM 19</th><th style="width: 30px; background: transparent; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; padding: 0px;"></th></tr></thead><tbody><tr class="tr-linha"><td contenteditable="true" class="guarnicao-fiscal-funcao">Fisc. de Operações</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º SGT ROGÉRIO¹<br>156.973-2</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º TEN. TERTULIANO¹¹<br>223.904-3</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º TEN. TERTULIANO¹¹<br>223.904-3</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º SGT ROGÉRIO¹<br>156.973-2</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º SGT DE BRITO¹<br>169.663-7</td><td class="celula-editavel guarnicao-fiscal weekend servico-extra" contenteditable="true">1º SGT DE BRITO¹<br>169.663-7</td><td class="celula-editavel guarnicao-fiscal weekend servico-extra" contenteditable="true">1º SGT ROGÉRIO¹<br>156.973-2</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">CMT GU ABTS</td><td class="celula-editavel" contenteditable="true">1º SGT DE BRITO<br>169.663-7</td><td class="celula-editavel" contenteditable="true">2º SGT FLÁVIO<br>196.604-9</td><td class="celula-editavel" contenteditable="true">2º SGT FLÁVIO<br>196.604-9</td><td class="celula-editavel" contenteditable="true">2º SGT CORTEZ<br>203.094-2</td><td class="celula-editavel servico-extra" contenteditable="true">SD RENAN¹<br>241.497-0</td><td class="celula-editavel weekend" contenteditable="true">CB MIRANDA<br>224.213-3</td><td class="celula-editavel weekend" contenteditable="true">3ºSGT PINHEIRO<br>203.221-0</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-abts-funcao">Cond. VTR–ABTS 01</td><td class="celula-editavel guarnicao-abts servico-extra" contenteditable="true">2º SGT LUZIMARIO¹<br>196.713-4</td><td class="celula-editavel guarnicao-abts" contenteditable="true">2º SGT LUZIMARIO<br>196.713-4</td><td class="celula-editavel guarnicao-abts" contenteditable="true">3ºSGT JOSÉ AUDAIR<br>202.141-2</td><td class="celula-editavel guarnicao-abts" contenteditable="true">3ºSGT JOSÉ AUDAIR<br>202.141-2</td><td class="celula-editavel guarnicao-abts" contenteditable="true">2º SGT CUNHA<br>196.624-3</td><td class="celula-editavel guarnicao-abts weekend" contenteditable="true">2º SGT LUZIMARIO<br>196.713-4</td><td class="celula-editavel guarnicao-abts weekend servico-extra" contenteditable="true">2º SGT ERIVANDE¹<br>196.724-0</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. Comb. a Incêndio</td><td class="celula-editavel servico-extra" contenteditable="true">SD GONÇALVES¹<br>248.448-0</td><td class="celula-editavel" contenteditable="true">CB MIRANDA<br>224.213-3</td><td class="celula-editavel" contenteditable="true">3ºSGT PINHEIRO<br>203.221-0</td><td class="celula-editavel servico-extra" contenteditable="true">SD AZEVEDO¹<br>243.290-0</td><td class="celula-editavel servico-extra" contenteditable="true">SD AZEVEDO¹<br>243.290-0</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD RENAN¹<br>241.497-0</td><td class="celula-editavel weekend" contenteditable="true">SD ELI<br>241.687-5</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-abs-funcao">Condutor ABS</td><td class="celula-editavel guarnicao-abs" contenteditable="true">2º SGT CUNHA<br>196.624-3</td><td class="celula-editavel guarnicao-abs" contenteditable="true">2º SGT ERIVANDE<br>196.724-0</td><td class="celula-editavel guarnicao-abs" contenteditable="true">2º SGT ERIVANDE<br>196.724-0</td><td class="celula-editavel guarnicao-abs" contenteditable="true">2º SGT FLÁVIO<br>196.604-9</td><td class="celula-editavel guarnicao-abs" contenteditable="true">SD EDSON<br>241.662-0</td><td class="celula-editavel guarnicao-abs weekend servico-extra" contenteditable="true">2º SGT CUNHA¹<br>196.624-3</td><td class="celula-editavel guarnicao-abs weekend" contenteditable="true">SD JÚNIOR<br>248.426-9</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Nova Função</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true">SD AZEVEDO
+<br>243.290-0</td><td class="celula-editavel" contenteditable="true">SD ELI
+<br>241.687-5</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel servico-extra" contenteditable="true">SD LEONILDO¹
+<br>243.314-1</td><td class="celula-editavel weekend" contenteditable="true"><br></td><td class="celula-editavel weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-ur-funcao">Cond. VTR – UR 11</td><td class="celula-editavel guarnicao-ur" contenteditable="true">2º SGT ERIVANDE<br>196.724-0</td><td class="celula-editavel guarnicao-ur" contenteditable="true">3ºSGT JOSÉ AUDAIR<br>202.141-2</td><td class="celula-editavel guarnicao-ur" contenteditable="true">SD GILVAN<br>243.285-4</td><td class="celula-editavel guarnicao-ur servico-extra" contenteditable="true">SD GILVAN¹<br>243.285-4</td><td class="celula-editavel guarnicao-ur servico-extra" contenteditable="true">SD GILVAN¹<br>243.285-4</td><td class="celula-editavel guarnicao-ur weekend servico-extra" contenteditable="true">2º SGT ERIVANDE¹<br>196.724-0</td><td class="celula-editavel guarnicao-ur weekend" contenteditable="true">SD GILVAN<br>243.285-4</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. de Resgate</td><td class="celula-editavel" contenteditable="true">SD EDSON<br>241.662-0</td><td class="celula-editavel" contenteditable="true">SD LEONILDO<br>243.314-1</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true">SD RENAN<br>241.497-0</td><td class="celula-editavel" contenteditable="true">SD JÚNIOR<br>248.426-9</td><td class="celula-editavel weekend" contenteditable="true">SD LEONILDO<br>243.314-1</td><td class="celula-editavel weekend" contenteditable="true">SD GONÇALVES<br>248.448-0</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. de Resgate</td><td class="celula-editavel" contenteditable="true">SD AZEVEDO<br>243.290-0</td><td class="celula-editavel" contenteditable="true">SD ALVES<br>135.078-1</td><td class="celula-editavel" contenteditable="true">SD JÚNIOR<br>248.426-9</td><td class="celula-editavel" contenteditable="true">SD JÚNIOR<br>248.426-9</td><td class="celula-editavel servico-extra" contenteditable="true">SD GONÇALVES¹<br>248.448-0</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD ALVES¹<br>135.078-1</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD ALVES¹<br>135.078-1</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr></tbody></table></div><div class="week-legenda">
+                <span class="leg-item"><span class="leg-cor" style="background:#e3f0ff; border-color:#3b7bb7;"></span> Fiscal</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#e6f5ec; border-color:#2e7d5e;"></span> ABTS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#fff8e1; border-color:#f5a623;"></span> ABS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#f3e5f5; border-color:#7b1fa2;"></span> UR</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span style="color:#c62828; font-weight:700;">🔴 Texto vermelho</span> = Extra (¹ ou ¹¹)</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffcdd2; border-color:#ef5350; border-width:2px;"></span> Busca ativa</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffffff; border-color:#b0b8c8;"></span> Demais funções</span>
+            </div><div class="week-assinatura">
+                <div class="linha"></div>
+                <div class="nome" contenteditable="true">Thiago Alexandre Tertuliano da Cunha – 1º Ten. QOCBM</div>
+                <div class="cargo" contenteditable="true">Comandante - 2º SGB / 4º GB - Currais Novos</div>
+            </div></div><div class="week-block" data-index="3"><div class="week-header"><div class="week-titulos"><div class="week-title" contenteditable="true">SEMANA 4</div><div class="week-subtitle" contenteditable="true">20 – 26 de julho de 2026</div></div><div class="week-actions"><button class="btn-remover-semana" title="Remover semana">✕</button></div></div><div class="table-wrap"><table><thead><tr><th contenteditable="true">FUNÇÃO</th><th contenteditable="true">SEG 20</th><th contenteditable="true">TER 21</th><th contenteditable="true">QUA 22</th><th contenteditable="true">QUI 23</th><th contenteditable="true">SEX 24</th><th contenteditable="true" class="weekend-header">SÁB 25</th><th contenteditable="true" class="weekend-header">DOM 26</th><th style="width: 30px; background: transparent; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; padding: 0px;"></th></tr></thead><tbody><tr class="tr-linha"><td contenteditable="true" class="guarnicao-fiscal-funcao">Fisc. de Operações</td><td class="celula-editavel guarnicao-fiscal" contenteditable="true">1º SGT DE BRITO<br>169.663-7</td><td class="celula-editavel guarnicao-fiscal" contenteditable="true">1º SGT DE BRITO<br>169.663-7</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º TEN. TERTULIANO¹¹<br>223.904-3</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º TEN. TERTULIANO¹¹<br>223.904-3</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º SGT DE BRITO¹<br>169.663-7</td><td class="celula-editavel guarnicao-fiscal weekend servico-extra" contenteditable="true">1º SGT DE BRITO¹<br>169.663-7</td><td class="celula-editavel guarnicao-fiscal weekend" contenteditable="true">2º SGT FLÁVIO<br>196.604-9</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">CMT GU ABTS</td><td class="celula-editavel" contenteditable="true">2º SGT CORTEZ<br>203.094-2</td><td class="celula-editavel" contenteditable="true">SD EDSON<br>241.662-0</td><td class="celula-editavel servico-extra" contenteditable="true">2º SGT CUNHA¹<br>196.624-3</td><td class="celula-editavel" contenteditable="true">3ºSGT PINHEIRO<br>203.221-0</td><td class="celula-editavel" contenteditable="true">2º SGT CORTEZ<br>203.094-2</td><td class="celula-editavel weekend" contenteditable="true">SD EDSON<br>241.662-0</td><td class="celula-editavel weekend" contenteditable="true">CB MIRANDA<br>224.213-3</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-abts-funcao">Cond. VTR–ABTS 01</td><td class="celula-editavel guarnicao-abts servico-extra" contenteditable="true">2º SGT CUNHA¹<br>196.624-3</td><td class="celula-editavel guarnicao-abts" contenteditable="true">2º SGT CUNHA<br>196.624-3</td><td class="celula-editavel guarnicao-abts" contenteditable="true">2º SGT LUZIMARIO<br>196.713-4</td><td class="celula-editavel guarnicao-abts" contenteditable="true">3ºSGT AUDAIR<br>201.523-4</td><td class="celula-editavel guarnicao-abts servico-extra" contenteditable="true">2º SGT LUZIMARIO¹<br>196.713-4</td><td class="celula-editavel guarnicao-abts weekend servico-extra" contenteditable="true">2º SGT LUZIMARIO¹<br>196.713-4</td><td class="celula-editavel guarnicao-abts weekend" contenteditable="true">2º SGT LUZIMARIO<br>196.713-4</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. Comb. a Incêndio</td><td class="celula-editavel" contenteditable="true">SD RENAN<br>241.497-0</td><td class="celula-editavel servico-extra" contenteditable="true">SD GONÇALVES¹<br>248.448-0</td><td class="celula-editavel" contenteditable="true">SD AZEVEDO<br>243.290-0</td><td class="celula-editavel servico-extra" contenteditable="true">SD EDSON¹<br>241.662-0</td><td class="celula-editavel" contenteditable="true">SD RENAN<br>241.497-0</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD GONÇALVES¹<br>248.448-0</td><td class="celula-editavel weekend" contenteditable="true">SD LEONILDO<br>243.314-1</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-abs-funcao">Condutor ABS</td><td class="celula-editavel guarnicao-abs servico-extra" contenteditable="true">2º SGT FLÁVIO¹<br>196.604-9</td><td class="celula-editavel guarnicao-abs servico-extra" contenteditable="true">SD RENAN¹<br>241.497-0</td><td class="celula-editavel guarnicao-abs" contenteditable="true">3ºSGT AUDAIR<br>201.523-4</td><td class="celula-editavel guarnicao-abs" contenteditable="true">SD V RIBEIRO<br>241.648-4</td><td class="celula-editavel guarnicao-abs" contenteditable="true">3ºSGT AUDAIR<br>201.523-4</td><td class="celula-editavel guarnicao-abs weekend" contenteditable="true">2º SGT ERIVANDE<br>196.724-0</td><td class="celula-editavel guarnicao-abs weekend" contenteditable="true">2º SGT ERIVANDE<br>196.724-0</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Nova Função</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true">CB MIRANDA
+<br>224.213-3</td><td class="celula-editavel servico-extra" contenteditable="true">SD LEONILDO¹
+<br>243.314-1</td><td class="celula-editavel servico-extra" contenteditable="true">SD EDSON¹
+<br>241.662-0</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD CRUZ¹
+<br>248.407-2</td><td class="celula-editavel weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-ur-funcao">Cond. VTR – UR 11</td><td class="celula-editavel guarnicao-ur servico-extra" contenteditable="true">2º SGT ERIVANDE¹<br>196.724-0</td><td class="celula-editavel guarnicao-ur servico-extra" contenteditable="true">2º SGT FLÁVIO¹<br>196.604-9</td><td class="celula-editavel guarnicao-ur servico-extra" contenteditable="true">SD GILVAN¹<br>243.285-4</td><td class="celula-editavel guarnicao-ur" contenteditable="true">SD GILVAN<br>243.285-4</td><td class="celula-editavel guarnicao-ur" contenteditable="true">SD V RIBEIRO<br>241.648-4</td><td class="celula-editavel guarnicao-ur weekend" contenteditable="true">SD V RIBEIRO<br>241.648-4</td><td class="celula-editavel guarnicao-ur weekend" contenteditable="true">3ºSGT JOSÉ AUDAIR<br>202.141-2</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. de Resgate</td><td class="celula-editavel servico-extra" contenteditable="true">SD AZEVEDO¹<br>243.290-0</td><td class="celula-editavel" contenteditable="true">SD AZEVEDO<br>243.290-0</td><td class="celula-editavel" contenteditable="true">SD LEONILDO<br>243.314-1</td><td class="celula-editavel" contenteditable="true">SD ELI<br>241.687-5</td><td class="celula-editavel servico-extra" contenteditable="true">SD LEONILDO¹<br>243.314-1</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD MARCELINO¹<br>213.342-3</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD EDSON¹<br>241.662-0</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. de Resgate</td><td class="celula-editavel" contenteditable="true">SD JÚNIOR<br>248.426-9</td><td class="celula-editavel" contenteditable="true">SD JÚNIOR<br>248.426-9</td><td class="celula-editavel" contenteditable="true">SD ALVES<br>135.078-1</td><td class="celula-editavel" contenteditable="true">SD GONÇALVES<br>248.448-0</td><td class="celula-editavel servico-extra" contenteditable="true">SD GONÇALVES¹<br>248.448-0</td><td class="celula-editavel weekend servico-extra" contenteditable="true">SD ALVES¹<br>135.078-1</td><td class="celula-editavel weekend" contenteditable="true">SD ALVES<br>135.078-1</td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr></tbody></table></div><div class="week-legenda">
+                <span class="leg-item"><span class="leg-cor" style="background:#e3f0ff; border-color:#3b7bb7;"></span> Fiscal</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#e6f5ec; border-color:#2e7d5e;"></span> ABTS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#fff8e1; border-color:#f5a623;"></span> ABS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#f3e5f5; border-color:#7b1fa2;"></span> UR</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span style="color:#c62828; font-weight:700;">🔴 Texto vermelho</span> = Extra (¹ ou ¹¹)</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffcdd2; border-color:#ef5350; border-width:2px;"></span> Busca ativa</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffffff; border-color:#b0b8c8;"></span> Demais funções</span>
+            </div><div class="week-assinatura">
+                <div class="linha"></div>
+                <div class="nome" contenteditable="true">Thiago Alexandre Tertuliano da Cunha – 1º Ten. QOCBM</div>
+                <div class="cargo" contenteditable="true">Comandante - 2º SGB / 4º GB - Currais Novos</div>
+            </div></div><div class="week-block" data-index="4"><div class="week-header"><div class="week-titulos"><div class="week-title" contenteditable="true">SEMANA 5</div><div class="week-subtitle" contenteditable="true">27 de julho – 02 de agosto de 2026</div></div><div class="week-actions"><button class="btn-remover-semana" title="Remover semana">✕</button></div></div><div class="table-wrap"><table><thead><tr><th contenteditable="true">FUNÇÃO</th><th contenteditable="true">SEG 27</th><th contenteditable="true">TER 28</th><th contenteditable="true">QUA 29</th><th contenteditable="true">QUI 30</th><th contenteditable="true">SEX 31</th><th contenteditable="true" class="weekend-header">SÁB 01</th><th contenteditable="true" class="weekend-header">DOM 02</th><th style="width: 30px; background: transparent; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; padding: 0px;"></th></tr></thead><tbody><tr class="tr-linha"><td contenteditable="true" class="guarnicao-fiscal-funcao">Fisc. de Operações</td><td class="celula-editavel guarnicao-fiscal" contenteditable="true">2º SGT FLÁVIO<br>196.604-9</td><td class="celula-editavel guarnicao-fiscal" contenteditable="true">1º SGT DE BRITO<br>169.663-7</td><td class="celula-editavel guarnicao-fiscal" contenteditable="true">1º SGT DE BRITO<br>169.663-7</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º TEN. TERTULIANO¹¹<br>223.904-3</td><td class="celula-editavel guarnicao-fiscal servico-extra" contenteditable="true">1º SGT DE BRITO¹<br>169.663-7</td><td class="celula-editavel guarnicao-fiscal weekend" contenteditable="true"></td><td class="celula-editavel guarnicao-fiscal weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">CMT GU ABTS</td><td class="celula-editavel" contenteditable="true">2º SGT ERIVANDE<br>196.724-0</td><td class="celula-editavel" contenteditable="true">2º SGT FLÁVIO<br>196.604-9</td><td class="celula-editavel servico-extra" contenteditable="true">SD RENAN¹<br>241.497-0</td><td class="celula-editavel" contenteditable="true">CB MIRANDA<br>224.213-3</td><td class="celula-editavel" contenteditable="true">3ºSGT PINHEIRO<br>203.221-0</td><td class="celula-editavel weekend" contenteditable="true"></td><td class="celula-editavel weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-abts-funcao">Cond. VTR–ABTS 01</td><td class="celula-editavel guarnicao-abts" contenteditable="true">3ºSGT JOSÉ AUDAIR<br>202.141-2</td><td class="celula-editavel guarnicao-abts" contenteditable="true">3ºSGT JOSÉ AUDAIR<br>202.141-2</td><td class="celula-editavel guarnicao-abts servico-extra" contenteditable="true">2º SGT LUZIMARIO¹<br>196.713-4</td><td class="celula-editavel guarnicao-abts" contenteditable="true">2º SGT LUZIMARIO<br>196.713-4</td><td class="celula-editavel guarnicao-abts servico-extra" contenteditable="true">2º SGT LUZIMARIO¹<br>196.713-4</td><td class="celula-editavel guarnicao-abts weekend" contenteditable="true"></td><td class="celula-editavel guarnicao-abts weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. Comb. a Incêndio</td><td class="celula-editavel" contenteditable="true">3ºSGT PINHEIRO<br>203.221-0</td><td class="celula-editavel" contenteditable="true">2º SGT CORTEZ<br>203.094-2</td><td class="celula-editavel" contenteditable="true">SD AZEVEDO<br>243.290-0</td><td class="celula-editavel servico-extra" contenteditable="true">SD GONÇALVES¹<br>248.448-0</td><td class="celula-editavel" contenteditable="true">SD ELI<br>241.687-5</td><td class="celula-editavel weekend" contenteditable="true"></td><td class="celula-editavel weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-abs-funcao">Condutor ABS</td><td class="celula-editavel guarnicao-abs" contenteditable="true">SD V RIBEIRO<br>241.648-4</td><td class="celula-editavel guarnicao-abs servico-extra" contenteditable="true">2º SGT CUNHA¹<br>196.624-3</td><td class="celula-editavel guarnicao-abs" contenteditable="true">2º SGT CUNHA<br>196.624-3</td><td class="celula-editavel guarnicao-abs servico-extra" contenteditable="true">2º SGT ERIVANDE¹<br>196.724-0</td><td class="celula-editavel guarnicao-abs servico-extra" contenteditable="true">2º SGT ERIVANDE¹<br>196.724-0</td><td class="celula-editavel guarnicao-abs weekend" contenteditable="true"></td><td class="celula-editavel guarnicao-abs weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Nova Função</td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel" contenteditable="true"></td><td class="celula-editavel weekend" contenteditable="true"></td><td class="celula-editavel weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-ur-funcao">Cond. VTR – UR 11</td><td class="celula-editavel guarnicao-ur" contenteditable="true">SD GILVAN<br>243.285-4</td><td class="celula-editavel guarnicao-ur" contenteditable="true">SD V RIBEIRO<br>241.648-4</td><td class="celula-editavel guarnicao-ur" contenteditable="true">SD V RIBEIRO<br>241.648-4</td><td class="celula-editavel guarnicao-ur" contenteditable="true"></td><td class="celula-editavel guarnicao-ur" contenteditable="true">SD GILVAN<br>243.285-4</td><td class="celula-editavel guarnicao-ur weekend" contenteditable="true"></td><td class="celula-editavel guarnicao-ur weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. de Resgate</td><td class="celula-editavel" contenteditable="true">SD ELI<br>241.687-5</td><td class="celula-editavel" contenteditable="true">SD RENAN<br>241.497-0</td><td class="celula-editavel" contenteditable="true">SD EDSON<br>241.662-0</td><td class="celula-editavel" contenteditable="true">SD AZEVEDO<br>243.290-0</td><td class="celula-editavel servico-extra" contenteditable="true">SD AZEVEDO¹<br>243.290-0</td><td class="celula-editavel weekend" contenteditable="true"></td><td class="celula-editavel weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr><tr class="tr-linha"><td contenteditable="true" class="guarnicao-outros-funcao">Op. de Resgate</td><td class="celula-editavel" contenteditable="true">SD GONÇALVES<br>248.448-0</td><td class="celula-editavel servico-extra" contenteditable="true">SD EDSON¹<br>241.662-0</td><td class="celula-editavel servico-extra" contenteditable="true">SD GONÇALVES¹<br>248.448-0</td><td class="celula-editavel" contenteditable="true">SD ALVES<br>135.078-1</td><td class="celula-editavel" contenteditable="true">SD GONÇALVES<br>248.448-0</td><td class="celula-editavel weekend" contenteditable="true"></td><td class="celula-editavel weekend" contenteditable="true"></td><td class="td-actions"><div class="linha-actions"><button class="btn-acao-linha add" title="Adicionar linha abaixo">+</button><button class="btn-acao-linha remove" title="Remover esta linha">×</button></div></td></tr></tbody></table></div><div class="week-legenda">
+                <span class="leg-item"><span class="leg-cor" style="background:#e3f0ff; border-color:#3b7bb7;"></span> Fiscal</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#e6f5ec; border-color:#2e7d5e;"></span> ABTS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#fff8e1; border-color:#f5a623;"></span> ABS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#f3e5f5; border-color:#7b1fa2;"></span> UR</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span style="color:#c62828; font-weight:700;">🔴 Texto vermelho</span> = Extra (¹ ou ¹¹)</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffcdd2; border-color:#ef5350; border-width:2px;"></span> Busca ativa</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffffff; border-color:#b0b8c8;"></span> Demais funções</span>
+            </div><div class="week-assinatura">
+                <div class="linha"></div>
+                <div class="nome" contenteditable="true">Thiago Alexandre Tertuliano da Cunha – 1º Ten. QOCBM</div>
+                <div class="cargo" contenteditable="true">Comandante - 2º SGB / 4º GB - Currais Novos</div>
+            </div></div></div>
+
+    <!-- ===== BOTÃO ADICIONAR SEMANA ===== -->
+    <button class="btn-add-semana" id="btnAddSemana" onclick="adicionarSemana()">➕ Adicionar Semana</button>
+
+    <!-- ===== INDICADORES ===== -->
+    <div class="indicators">
+        <div class="ind-item">
+            <span class="label">🧑‍🚒 Vagas ocupadas</span>
+            <span class="num" id="totalVagas">257</span>
+        </div>
+        <div class="ind-item">
+            <span class="label">⏱️ Extras 24h</span>
+            <span class="badge-extra" id="totalExtras">103</span>
+        </div>
+        <div class="ind-item">
+            <span class="label">🟢 Folgas</span>
+            <span class="badge-folga" id="totalFolgas">58</span>
+        </div>
+        <div class="ind-item" id="indicatorMotorista">
+            <span class="label">🚒 Motoristas</span>
+            <span class="num" id="totalMoto">0</span>
+        </div>
+        <div class="ind-item">
+            <span class="label">📊 Militares escalados</span>
+            <span class="num" id="totalMilitares">32</span>
+        </div>
+    </div>
+
+    <!-- ===== LEGENDA PRINCIPAL ===== -->
+    <div class="legenda-principal">
+        <div class="leg-item"><span class="leg-cor" style="background:#e3f0ff; border-color:#3b7bb7;"></span> Fiscal</div>
+        <div class="leg-item"><span class="leg-cor" style="background:#e6f5ec; border-color:#2e7d5e;"></span> ABTS (Cond. VTR)</div>
+        <div class="leg-item"><span class="leg-cor" style="background:#fff8e1; border-color:#f5a623;"></span> ABS</div>
+        <div class="leg-item"><span class="leg-cor" style="background:#f3e5f5; border-color:#7b1fa2;"></span> UR</div>
+        <span class="legenda-divider">|</span>
+        <div class="leg-item"><span style="color:#c62828; font-weight:700;">🔴 Texto vermelho</span> = Extra (¹ ou ¹¹)</div>
+        <span class="legenda-divider">|</span>
+        <div class="leg-item"><span class="leg-cor" style="background:#ffcdd2; border-color:#ef5350; border-width:2px;"></span> Busca ativa</div>
+        <span class="legenda-divider">|</span>
+        <div class="leg-item"><span class="leg-cor" style="background:#ffffff; border-color:#b0b8c8;"></span> Demais funções</div>
+    </div>
+
+    <!-- ===== ASSINATURA PRINCIPAL ===== -->
+    <div class="assinatura-principal">
+        <div class="linha"></div>
+        <div class="nome" contenteditable="true">Thiago Alexandre Tertuliano da Cunha – 1º Ten. QOCBM</div>
+        <div class="cargo" contenteditable="true">Comandante - 2º SGB / 4º GB - Currais Novos</div>
+    </div>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- ===== JAVASCRIPT ===== -->
+<!-- ============================================================ -->
+<script>
+    // ===== CHAVE PARA LOCALSTORAGE =====
+    const STORAGE_KEY = 'escala_operacional_2sgb';
+
+    // ===== VARIÁVEIS DE CONTROLE =====
+    let edicaoLiberada = true;
+    const SENHA = '2133423';
+    let gerenciarLiberado = false;
+    let editandoIndex = -1;
+
+    // ===== SISTEMA DE UNDO/REDO =====
+    let historico = [];
+    let historicoIndex = -1;
+    const MAX_HISTORICO = 50;
+
+    function salvarEstado() {
+        const estado = JSON.stringify(semanas);
+        if (historicoIndex < historico.length - 1) {
+            historico = historico.slice(0, historicoIndex + 1);
+        }
+        historico.push(estado);
+        if (historico.length > MAX_HISTORICO) {
+            historico.shift();
+        }
+        historicoIndex = historico.length - 1;
+        atualizarBotaoUndo();
+        salvarDados();
+    }
+
+    function desfazer() {
+        if (historicoIndex > 0) {
+            historicoIndex--;
+            semanas = JSON.parse(historico[historicoIndex]);
+            renderizarSemanas();
+            atualizarBotaoUndo();
+            setTimeout(() => aplicarEstadoEdicao(), 100);
+        }
+    }
+
+    function refazer() {
+        if (historicoIndex < historico.length - 1) {
+            historicoIndex++;
+            semanas = JSON.parse(historico[historicoIndex]);
+            renderizarSemanas();
+            atualizarBotaoUndo();
+            setTimeout(() => aplicarEstadoEdicao(), 100);
+        }
+    }
+
+    function atualizarBotaoUndo() {
+        const btn = document.getElementById('btnUndo');
+        btn.disabled = (historicoIndex <= 0);
+        if (historicoIndex > 0) {
+            btn.title = `Desfazer (${historicoIndex} passos)`;
+        } else {
+            btn.title = 'Ctrl+Z para desfazer';
+        }
+    }
+
+    // ===== SALVAR E CARREGAR DO LOCALSTORAGE =====
+    function salvarDados() {
+        try {
+            const dados = {
+                semanas: semanas,
+                militares: militares,
+                edicaoLiberada: edicaoLiberada,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+            const btn = document.querySelector('.btn-salvar');
+            const originalText = btn.textContent;
+            btn.textContent = '✅';
+            btn.style.background = '#388e3c';
+            setTimeout(() => {
+                btn.textContent = '💾 Salvar';
+                btn.style.background = '#4caf50';
+            }, 1500);
+        } catch (e) {
+            console.error('Erro ao salvar:', e);
+        }
+    }
+
+    function carregarDados() {
+        try {
+            const dadosSalvos = localStorage.getItem(STORAGE_KEY);
+            if (dadosSalvos) {
+                const dados = JSON.parse(dadosSalvos);
+                if (dados.semanas && dados.semanas.length > 0) {
+                    semanas = dados.semanas;
+                }
+                if (dados.militares && dados.militares.length > 0) {
+                    militares = dados.militares;
+                }
+                if (dados.edicaoLiberada !== undefined) {
+                    edicaoLiberada = dados.edicaoLiberada;
+                }
+                return true;
+            }
+        } catch (e) {
+            console.error('Erro ao carregar dados:', e);
+        }
+        return false;
+    }
+
+    // ===== BAIXAR HTML COMPLETO (CORRIGIDO) =====
+    function baixarHTML() {
+        try {
+            // 1. Salva os dados no localStorage
+            salvarDados();
+            
+            // 2. Força a atualização do DOM com os dados salvos
+            renderizarSemanas();
+            
+            // 3. Aguarda a renderização completar
+            setTimeout(function() {
+                // 4. Pega o HTML completo da página
+                const htmlAtual = document.documentElement.outerHTML;
+                
+                // 5. Cria o arquivo para download
+                const blob = new Blob([
+                    '<!DOCTYPE html>\n' + htmlAtual
+                ], { type: 'text/html; charset=utf-8' });
+                
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `escala_completa_${new Date().toISOString().slice(0,10)}.html`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                alert('✅ HTML COMPLETO BAIXADO COM SUCESSO!\n\n📌 O arquivo contém TODAS as edições e pode ser:\n\n• Aberto em QUALQUER navegador\n• Hospedado em QUALQUER servidor\n• Compartilhado com QUALQUER pessoa');
+            }, 300);
+        } catch (e) {
+            console.error('Erro ao baixar HTML:', e);
+            alert('❌ Erro ao baixar o HTML. Tente novamente.');
+        }
+    }
+
+    // ===== LISTA DE MILITARES =====
+    let militares = [
+        { nome: '1º TEN. TERTULIANO', registro: '223.904-3', motorista: false },
+        { nome: '1º SGT ROGÉRIO', registro: '156.973-2', motorista: false },
+        { nome: '1º SGT DE BRITO', registro: '169.663-7', motorista: false },
+        { nome: '2º SGT LUZIMARIO', registro: '196.713-4', motorista: false },
+        { nome: '2º SGT CUNHA', registro: '196.624-3', motorista: false },
+        { nome: '2º SGT FLÁVIO', registro: '196.604-9', motorista: false },
+        { nome: '2º SGT ERIVANDE', registro: '196.724-0', motorista: false },
+        { nome: '2º SGT CORTEZ', registro: '203.094-2', motorista: false },
+        { nome: '3ºSGT PINHEIRO', registro: '203.221-0', motorista: false },
+        { nome: '3ºSGT AUDAIR', registro: '201.523-4', motorista: false },
+        { nome: '3ºSGT JOSÉ AUDAIR', registro: '202.141-2', motorista: false },
+        { nome: 'CB MIRANDA', registro: '224.213-3', motorista: false },
+        { nome: 'SD RENAN', registro: '241.497-0', motorista: false },
+        { nome: 'SD ELI', registro: '241.687-5', motorista: false },
+        { nome: 'SD TERTO', registro: '241.572-0', motorista: false },
+        { nome: 'SD MARCELINO', registro: '213.342-3', motorista: false },
+        { nome: 'SD EDSON', registro: '241.662-0', motorista: false },
+        { nome: 'SD V RIBEIRO', registro: '241.648-4', motorista: true },
+        { nome: 'SD LEONILDO', registro: '243.314-1', motorista: false },
+        { nome: 'SD GILVAN', registro: '243.285-4', motorista: false },
+        { nome: 'SD AZEVEDO', registro: '243.290-0', motorista: false },
+        { nome: 'SD JÚNIOR', registro: '248.426-9', motorista: false },
+        { nome: 'SD GONÇALVES', registro: '248.448-0', motorista: false },
+        { nome: 'SD ALVES', registro: '135.078-1', motorista: false },
+        { nome: '1º TEN. TERTULIANO¹', registro: '223.904-3', motorista: false },
+        { nome: '2º SGT ROGÉRIO¹', registro: '156.973-2', motorista: false },
+        { nome: '2º SGT DE BRITO¹', registro: '169.663-7', motorista: false },
+        { nome: '2º SGT LUZIMARIO¹', registro: '196.713-4', motorista: false },
+        { nome: '2º SGT CUNHA¹', registro: '196.624-3', motorista: false },
+        { nome: '2º SGT FLÁVIO¹', registro: '196.604-9', motorista: false },
+        { nome: '2º SGT ERIVANDE¹', registro: '196.724-0', motorista: false },
+        { nome: '3º SGT CORTEZ¹', registro: '203.094-2', motorista: false },
+        { nome: '3ºSGT PINHEIRO¹', registro: '203.221-0', motorista: false },
+        { nome: '3ºSGT AUDAIR¹', registro: '201.523-4', motorista: false },
+        { nome: '3ºSGT JOSÉ AUDAIR¹', registro: '202.141-2', motorista: false },
+        { nome: 'CB MIRANDA¹', registro: '224.213-3', motorista: false },
+        { nome: 'SD RENAN¹', registro: '241.497-0', motorista: false },
+        { nome: 'SD ELI¹', registro: '241.687-5', motorista: false },
+        { nome: 'SD TERTO¹', registro: '241.572-0', motorista: false },
+        { nome: 'SD MARCELINO¹', registro: '213.342-3', motorista: false },
+        { nome: 'SD EDSON¹', registro: '241.662-0', motorista: false },
+        { nome: 'SD V RIBEIRO¹', registro: '241.648-4', motorista: true },
+        { nome: 'SD LEONILDO¹', registro: '243.314-1', motorista: false },
+        { nome: 'SD GILVAN¹', registro: '243.285-4', motorista: false },
+        { nome: 'SD AZEVEDO¹', registro: '243.290-0', motorista: false },
+        { nome: 'SD PALHARES¹', registro: '227.993-2', motorista: false },
+        { nome: 'SD JÚNIOR¹', registro: '248.426-9', motorista: false },
+        { nome: 'SD GONÇALVES¹', registro: '248.448-0', motorista: false },
+        { nome: 'SD ALVES¹', registro: '135.078-1', motorista: false }
+    ];
+
+    // ===== FUNÇÕES PARA GERENCIAR MILITARES =====
+    function getMilitaresParaAutoComplete() {
+        return militares;
+    }
+
+    function adicionarMilitar() {
+        if (!gerenciarLiberado) {
+            alert('🔒 Esta função é protegida por senha.');
+            return;
+        }
+
+        const nome = document.getElementById('inputNomeMilitar').value.trim();
+        const registro = document.getElementById('inputRegistroMilitar').value.trim();
+        const motorista = document.getElementById('inputMotorista').checked;
+
+        if (!nome || !registro) {
+            alert('Preencha o nome e o registro do militar.');
+            return;
+        }
+
+        const duplicado = militares.some((m, idx) => 
+            m.nome.toLowerCase() === nome.toLowerCase() && idx !== editandoIndex
+        );
+        if (duplicado) {
+            alert('Este militar já está na lista.');
+            return;
+        }
+
+        if (editandoIndex >= 0) {
+            militares[editandoIndex] = { nome, registro, motorista };
+            editandoIndex = -1;
+            document.getElementById('btnAddMilitar').textContent = '➕ Adicionar';
+            document.getElementById('btnAddMilitar').classList.remove('edit-mode');
+            document.getElementById('btnCancelEdit').classList.remove('show');
+            document.getElementById('inputNomeMilitar').value = '';
+            document.getElementById('inputRegistroMilitar').value = '';
+            document.getElementById('inputMotorista').checked = false;
+        } else {
+            militares.push({ nome, registro, motorista });
+            document.getElementById('inputNomeMilitar').value = '';
+            document.getElementById('inputRegistroMilitar').value = '';
+            document.getElementById('inputMotorista').checked = false;
+        }
+
+        renderizarListaMilitares();
+        renderizarSemanas();
+        salvarDados();
+    }
+
+    function editarMilitar(index) {
+        if (!gerenciarLiberado) {
+            alert('🔒 Esta função é protegida por senha.');
+            return;
+        }
+
+        const m = militares[index];
+        document.getElementById('inputNomeMilitar').value = m.nome;
+        document.getElementById('inputRegistroMilitar').value = m.registro;
+        document.getElementById('inputMotorista').checked = m.motorista;
+        editandoIndex = index;
+
+        document.getElementById('btnAddMilitar').textContent = '💾 Salvar';
+        document.getElementById('btnAddMilitar').classList.add('edit-mode');
+        document.getElementById('btnCancelEdit').classList.add('show');
+
+        document.querySelector('.form-militar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('inputNomeMilitar').focus();
+    }
+
+    function cancelarEdicao() {
+        editandoIndex = -1;
+        document.getElementById('btnAddMilitar').textContent = '➕ Adicionar';
+        document.getElementById('btnAddMilitar').classList.remove('edit-mode');
+        document.getElementById('btnCancelEdit').classList.remove('show');
+        document.getElementById('inputNomeMilitar').value = '';
+        document.getElementById('inputRegistroMilitar').value = '';
+        document.getElementById('inputMotorista').checked = false;
+    }
+
+    function toggleMotorista(index) {
+        if (!gerenciarLiberado) {
+            alert('🔒 Esta função é protegida por senha.');
+            return;
+        }
+        militares[index].motorista = !militares[index].motorista;
+        renderizarListaMilitares();
+        renderizarSemanas();
+        salvarDados();
+    }
+
+    function removerMilitar(index) {
+        if (!gerenciarLiberado) {
+            alert('🔒 Esta função é protegida por senha.');
+            return;
+        }
+        if (confirm(`Deseja remover "${militares[index].nome}" da lista?`)) {
+            militares.splice(index, 1);
+            if (editandoIndex === index) cancelarEdicao();
+            else if (editandoIndex > index) editandoIndex--;
+            renderizarListaMilitares();
+            renderizarSemanas();
+            salvarDados();
+        }
+    }
+
+    function renderizarListaMilitares() {
+        const container = document.getElementById('listaMilitaresContainer');
+        if (militares.length === 0) {
+            container.innerHTML = '<div class="sem-militares">Nenhum militar cadastrado.</div>';
+            return;
+        }
+        let html = '';
+        militares.forEach((m, idx) => {
+            const isEditing = idx === editandoIndex;
+            html += `
+                <div class="item-militar" style="${isEditing ? 'background:#fffde7;' : ''}">
+                    <div class="info">
+                        <span class="nome">${m.nome}${isEditing ? ' ✏️' : ''}</span>
+                        <span class="registro">${m.registro}</span>
+                        ${m.motorista ? '<span class="motorista-badge">🚒</span>' : ''}
+                    </div>
+                    <div class="acoes">
+                        <button class="btn-edit-militar" onclick="editarMilitar(${idx})" title="Editar militar">✏️</button>
+                        <button class="btn-toggle-motorista" onclick="toggleMotorista(${idx})" title="Alternar motorista">${m.motorista ? '🚒' : '🚗'}</button>
+                        <button class="btn-remove-militar" onclick="removerMilitar(${idx})" title="Remover">🗑️</button>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function abrirGerenciar() {
+        const senha = prompt('🔒 Digite a senha para gerenciar militares:');
+        if (senha === SENHA) {
+            gerenciarLiberado = true;
+            editandoIndex = -1;
+            cancelarEdicao();
+            document.getElementById('modalGerenciar').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            renderizarListaMilitares();
+        } else if (senha !== null) {
+            alert('❌ Senha incorreta! Acesso negado.');
+            gerenciarLiberado = false;
+        }
+    }
+
+    function fecharGerenciar() {
+        document.getElementById('modalGerenciar').classList.remove('active');
+        document.body.style.overflow = '';
+        gerenciarLiberado = false;
+        cancelarEdicao();
+    }
+
+    document.addEventListener('click', function(e) {
+        if (e.target === document.getElementById('modalGerenciar')) {
+            fecharGerenciar();
+        }
+    });
+
+    // ===== FUNÇÕES DE EDIÇÃO =====
+    function toggleEdicao() {
+        if (edicaoLiberada) {
+            edicaoLiberada = false;
+            aplicarEstadoEdicao();
+        } else {
+            document.getElementById('modalSenha').classList.add('active');
+            document.getElementById('inputSenha').value = '';
+            document.getElementById('erroSenha').classList.remove('visible');
+            document.getElementById('inputSenha').focus();
+        }
+    }
+
+    function validarSenha() {
+        const senha = document.getElementById('inputSenha').value;
+        if (senha === SENHA) {
+            edicaoLiberada = true;
+            fecharModalSenha();
+            aplicarEstadoEdicao();
+            salvarDados();
+        } else {
+            document.getElementById('erroSenha').classList.add('visible');
+            document.getElementById('inputSenha').value = '';
+            document.getElementById('inputSenha').focus();
+        }
+    }
+
+    function fecharModalSenha() {
+        document.getElementById('modalSenha').classList.remove('active');
+        document.getElementById('erroSenha').classList.remove('visible');
+    }
+
+    document.addEventListener('click', function(e) {
+        if (e.target === document.getElementById('modalSenha')) {
+            fecharModalSenha();
+        }
+    });
+
+    document.getElementById('inputSenha').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            validarSenha();
+        }
+        if (e.key === 'Escape') {
+            fecharModalSenha();
+        }
+    });
+
+    function aplicarEstadoEdicao() {
+        const btn = document.getElementById('btnEdicao');
+        const buscaInput = document.getElementById('buscaInput');
+        const btnAddSemana = document.getElementById('btnAddSemana');
+
+        if (edicaoLiberada) {
+            btn.textContent = '🔒 Bloquear';
+            btn.className = 'btn btn-edicao';
+            buscaInput.disabled = false;
+            btnAddSemana.disabled = false;
+            
+            document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+                el.contentEditable = 'true';
+            });
+            
+            document.querySelectorAll('.celula-editavel').forEach(el => {
+                el.contentEditable = 'true';
+                el.classList.remove('celula-bloqueada');
+            });
+            
+            document.querySelectorAll('.btn-acao-linha').forEach(el => {
+                el.disabled = false;
+            });
+            
+            document.querySelectorAll('.btn-remover-semana').forEach(el => {
+                el.disabled = false;
+            });
+            
+        } else {
+            btn.textContent = '🔓 Desbloquear';
+            btn.className = 'btn btn-edicao bloqueado';
+            buscaInput.disabled = false;
+            btnAddSemana.disabled = true;
+            
+            document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+                el.contentEditable = 'false';
+            });
+            
+            document.querySelectorAll('.celula-editavel').forEach(el => {
+                el.contentEditable = 'false';
+                el.classList.add('celula-bloqueada');
+            });
+            
+            document.querySelectorAll('.btn-acao-linha').forEach(el => {
+                el.disabled = true;
+            });
+            
+            document.querySelectorAll('.btn-remover-semana').forEach(el => {
+                el.disabled = true;
+            });
+        }
+    }
+
+    // ===== GERAR DIAS =====
+    function gerarDiasDoSubtitulo(subtitulo) {
+        const regex = /(\d{1,2})\s+de\s+([a-zçã]+)\s*[-–]\s*(\d{1,2})\s+de\s+([a-zçã]+)\s+de\s+(\d{4})/i;
+        const match = subtitulo.match(regex);
+        
+        if (match) {
+            const diaInicio = parseInt(match[1]);
+            const mesInicio = match[2].toLowerCase();
+            const diaFim = parseInt(match[3]);
+            const mesFim = match[4].toLowerCase();
+            const ano = parseInt(match[5]);
+            
+            const meses = {
+                'janeiro': 0, 'fevereiro': 1, 'março': 2, 'abril': 3,
+                'maio': 4, 'junho': 5, 'julho': 6, 'agosto': 7,
+                'setembro': 8, 'outubro': 9, 'novembro': 10, 'dezembro': 11
+            };
+            
+            const mesInicioNum = meses[mesInicio];
+            const mesFimNum = meses[mesFim];
+            
+            if (mesInicioNum !== undefined && mesFimNum !== undefined) {
+                const dataInicio = new Date(ano, mesInicioNum, diaInicio);
+                const dataFim = new Date(ano, mesFimNum, diaFim);
+                
+                const dias = [];
+                let current = new Date(dataInicio);
+                const diasDaSemana = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'];
+                
+                while (current <= dataFim) {
+                    const diaSemana = diasDaSemana[current.getDay() === 0 ? 6 : current.getDay() - 1];
+                    const diaNum = current.getDate();
+                    dias.push(`${diaSemana} ${String(diaNum).padStart(2,'0')}`);
+                    current.setDate(current.getDate() + 1);
+                }
+                
+                while (dias.length < 7) {
+                    const last = new Date(dataFim);
+                    last.setDate(last.getDate() + (dias.length - 6));
+                    const diaSemana = diasDaSemana[last.getDay() === 0 ? 6 : last.getDay() - 1];
+                    const diaNum = last.getDate();
+                    dias.push(`${diaSemana} ${String(diaNum).padStart(2,'0')}`);
+                }
+                
+                return dias.slice(0, 7);
+            }
+        }
+        return null;
+    }
+
+    const diasSemana = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'];
+    let semanas = [];
+
+    // ===== FUNÇÃO PARA DETERMINAR A COR DA LINHA =====
+    function getGuarnicaoClasse(funcaoNome) {
+        if (funcaoNome === 'Op. Comb. a Incêndio') return 'outros';
+        if (funcaoNome === 'Fisc. de Operações') return 'fiscal';
+        if (funcaoNome === 'CMT GU ABTS') return 'outros';
+        if (funcaoNome.includes('ABTS')) return 'abts';
+        if (funcaoNome === 'Condutor ABS') return 'abs';
+        if (funcaoNome === 'Cond. VTR – UR 11') return 'ur';
+        if (funcaoNome === 'Nova Função') return 'outros';
+        return 'outros';
+    }
+
+    // ===== CARREGAR DADOS INICIAIS =====
+    function carregarDadosIniciais() {
+        if (carregarDados()) {
+            console.log('✅ Dados carregados do localStorage');
+            return;
+        }
+
+        console.log('📂 Carregando dados padrão');
+        semanas = [
+            {
+                titulo: 'SEMANA 1',
+                subtitulo: '29 de junho – 05 de julho de 2026',
+                dias: ['SEG 29', 'TER 30', 'QUA 01', 'QUI 02', 'SEX 03', 'SÁB 04', 'DOM 05'],
+                funcoes: [
+                    { nome: 'Fisc. de Operações', guarnicao: 'fiscal' },
+                    { nome: 'CMT GU ABTS', guarnicao: 'outros' },
+                    { nome: 'Cond. VTR–ABTS 01', guarnicao: 'abts' },
+                    { nome: 'Op. Comb. a Incêndio', guarnicao: 'outros' },
+                    { nome: 'Condutor ABS', guarnicao: 'abs' },
+                    { nome: 'Cond. VTR – UR 11', guarnicao: 'ur' },
+                    { nome: 'Op. de Resgate', guarnicao: 'outros' },
+                    { nome: 'Op. de Resgate', guarnicao: 'outros' }
+                ],
+                celulas: {
+                    '0-2': '1º TEN. TERTULIANO¹¹<br>223.904-3',
+                    '0-3': '2º SGT FLÁVIO<br>196.604-9',
+                    '0-4': '2º SGT FLÁVIO<br>196.604-9',
+                    '0-5': '1º SGT DE BRITO<br>169.663-7',
+                    '0-6': '1º SGT DE BRITO<br>169.663-7',
+                    '1-2': '1º SGT ROGÉRIO<br>156.973-2',
+                    '1-3': '2º SGT ERIVANDE<br>196.724-0',
+                    '1-4': '3ºSGT PINHEIRO<br>203.221-0',
+                    '1-5': 'SD RENAN<br>241.497-0',
+                    '1-6': 'SD RENAN¹<br>241.497-0',
+                    '2-2': 'SD V RIBEIRO<br>241.648-4',
+                    '2-3': '2º SGT LUZIMARIO<br>196.713-4',
+                    '2-4': '3ºSGT JOSÉ AUDAIR<br>202.141-2',
+                    '2-5': '3ºSGT JOSÉ AUDAIR<br>202.141-2',
+                    '2-6': 'SD V RIBEIRO<br>241.648-4',
+                    '3-2': '1º SGT DE BRITO¹<br>169.663-7',
+                    '3-3': 'CB MIRANDA<br>224.213-3',
+                    '3-4': '2º SGT ERIVANDE<br>196.724-0',
+                    '3-5': '2º SGT CORTEZ<br>203.094-2',
+                    '3-6': 'SD LEONILDO¹<br>243.314-1',
+                    '4-2': '2º SGT CUNHA¹<br>196.624-3',
+                    '4-3': '3ºSGT JOSÉ AUDAIR<br>202.141-2',
+                    '4-4': 'SD V RIBEIRO<br>241.648-4',
+                    '4-5': '2º SGT FLÁVIO<br>196.604-9',
+                    '4-6': 'SD EDSON<br>241.662-0',
+                    '5-2': '2º SGT ERIVANDE<br>196.724-0',
+                    '5-3': 'SD GILVAN¹<br>243.285-4',
+                    '5-4': 'SD GILVAN<br>243.285-4',
+                    '5-5': 'SD V RIBEIRO<br>241.648-4',
+                    '5-6': 'SD GILVAN¹<br>243.285-4',
+                    '6-2': 'SD EDSON<br>241.662-0',
+                    '6-3': 'SD LEONILDO<br>243.314-1',
+                    '6-4': 'SD ELI<br>241.687-5',
+                    '6-5': 'SD EDSON¹<br>241.662-0',
+                    '6-6': 'SD AZEVEDO<br>243.290-0',
+                    '7-2': 'SD AZEVEDO¹<br>243.290-0',
+                    '7-3': 'SD ALVES<br>135.078-1',
+                    '7-4': 'SD GONÇALVES<br>248.448-0',
+                    '7-5': 'SD ALVES¹<br>135.078-1',
+                    '7-6': 'SD ALVES¹<br>135.078-1'
+                }
+            },
+            {
+                titulo: 'SEMANA 2',
+                subtitulo: '06 – 12 de julho de 2026',
+                dias: ['SEG 06', 'TER 07', 'QUA 08', 'QUI 09', 'SEX 10', 'SÁB 11', 'DOM 12'],
+                funcoes: [
+                    { nome: 'Fisc. de Operações', guarnicao: 'fiscal' },
+                    { nome: 'CMT GU ABTS', guarnicao: 'outros' },
+                    { nome: 'Cond. VTR–ABTS 01', guarnicao: 'abts' },
+                    { nome: 'Op. Comb. a Incêndio', guarnicao: 'outros' },
+                    { nome: 'Condutor ABS', guarnicao: 'abs' },
+                    { nome: 'Cond. VTR – UR 11', guarnicao: 'ur' },
+                    { nome: 'Op. de Resgate', guarnicao: 'outros' },
+                    { nome: 'Op. de Resgate', guarnicao: 'outros' }
+                ],
+                celulas: {
+                    '0-0': '1º SGT ROGÉRIO¹<br>156.973-2',
+                    '0-1': '1º TEN. TERTULIANO¹¹<br>223.904-3',
+                    '0-2': '1º TEN. TERTULIANO¹¹<br>223.904-3',
+                    '0-3': '1º TEN. TERTULIANO¹¹<br>223.904-3',
+                    '0-4': '2º SGT CUNHA¹<br>196.624-3',
+                    '0-5': '3ºSGT PINHEIRO<br>203.221-0',
+                    '0-6': '1º SGT ROGÉRIO¹<br>156.973-2',
+                    '1-0': '2º SGT CUNHA¹<br>196.624-3',
+                    '1-1': '3ºSGT PINHEIRO<br>203.221-0',
+                    '1-2': '1º SGT ROGÉRIO¹<br>156.973-2',
+                    '1-3': '1º SGT ROGÉRIO¹<br>156.973-2',
+                    '1-4': 'CB MIRANDA<br>224.213-3',
+                    '1-5': 'SD ELI<br>241.687-5',
+                    '1-6': '1º SGT DE BRITO<br>169.663-7',
+                    '2-0': '2º SGT LUZIMARIO<br>196.713-4',
+                    '2-1': '2º SGT ERIVANDE¹<br>196.724-0',
+                    '2-2': '2º SGT LUZIMARIO¹<br>196.713-4',
+                    '2-3': '2º SGT LUZIMARIO¹<br>196.713-4',
+                    '2-4': '2º SGT LUZIMARIO<br>196.713-4',
+                    '2-5': '3ºSGT AUDAIR<br>201.523-4',
+                    '2-6': '3ºSGT AUDAIR<br>201.523-4',
+                    '3-0': 'CB MIRANDA<br>224.213-3',
+                    '3-1': 'SD AZEVEDO¹<br>243.290-0',
+                    '3-2': '2º SGT CORTEZ<br>203.094-2',
+                    '3-3': '1º SGT DE BRITO¹<br>169.663-7',
+                    '3-4': 'SD EDSON¹<br>241.662-0',
+                    '3-5': 'SD GONÇALVES<br>248.448-0',
+                    '3-6': '2º SGT CORTEZ<br>203.094-2',
+                    '4-0': 'SD AZEVEDO<br>243.290-0',
+                    '4-1': '2º SGT FLÁVIO¹<br>196.604-9',
+                    '4-2': '2º SGT FLÁVIO¹<br>196.604-9',
+                    '4-3': '2º SGT FLÁVIO¹<br>196.604-9',
+                    '4-4': '3ºSGT AUDAIR<br>201.523-4',
+                    '4-5': '2º SGT FLÁVIO¹<br>196.604-9',
+                    '4-6': 'SD RENAN<br>241.497-0',
+                    '5-0': 'SD GILVAN¹<br>243.285-4',
+                    '5-1': 'SD GILVAN<br>243.285-4',
+                    '5-2': '2º SGT ERIVANDE¹<br>196.724-0',
+                    '5-3': '2º SGT CUNHA<br>196.624-3',
+                    '5-4': 'SD GILVAN¹<br>243.285-4',
+                    '5-5': 'SD GILVAN<br>243.285-4',
+                    '5-6': '2º SGT FLÁVIO¹<br>196.604-9',
+                    '6-0': 'SD LEONILDO<br>243.314-1',
+                    '6-1': 'SD GONÇALVES<br>248.448-0',
+                    '6-2': 'SD RENAN<br>241.497-0',
+                    '6-3': 'SD EDSON<br>241.662-0',
+                    '6-4': 'SD LEONILDO<br>243.314-1',
+                    '6-5': 'SD LEONILDO¹<br>243.314-1',
+                    '6-6': 'SD AZEVEDO¹<br>243.290-0',
+                    '7-0': 'SD ALVES<br>135.078-1',
+                    '7-1': 'SD LEONILDO¹<br>243.314-1',
+                    '7-2': 'SD EDSON¹<br>241.662-0',
+                    '7-3': 'SD LEONILDO¹<br>243.314-1',
+                    '7-4': 'SD ALVES<br>135.078-1',
+                    '7-5': 'SD ALVES¹<br>135.078-1',
+                    '7-6': 'SD ALVES¹<br>135.078-1'
+                }
+            },
+            {
+                titulo: 'SEMANA 3',
+                subtitulo: '13 – 19 de julho de 2026',
+                dias: ['SEG 13', 'TER 14', 'QUA 15', 'QUI 16', 'SEX 17', 'SÁB 18', 'DOM 19'],
+                funcoes: [
+                    { nome: 'Fisc. de Operações', guarnicao: 'fiscal' },
+                    { nome: 'CMT GU ABTS', guarnicao: 'outros' },
+                    { nome: 'Cond. VTR–ABTS 01', guarnicao: 'abts' },
+                    { nome: 'Op. Comb. a Incêndio', guarnicao: 'outros' },
+                    { nome: 'Condutor ABS', guarnicao: 'abs' },
+                    { nome: 'Cond. VTR – UR 11', guarnicao: 'ur' },
+                    { nome: 'Op. de Resgate', guarnicao: 'outros' },
+                    { nome: 'Op. de Resgate', guarnicao: 'outros' }
+                ],
+                celulas: {
+                    '0-0': '1º SGT ROGÉRIO¹<br>156.973-2',
+                    '0-1': '1º TEN. TERTULIANO¹¹<br>223.904-3',
+                    '0-2': '1º TEN. TERTULIANO¹¹<br>223.904-3',
+                    '0-3': '1º SGT ROGÉRIO¹<br>156.973-2',
+                    '0-4': '1º SGT DE BRITO¹<br>169.663-7',
+                    '0-5': '1º SGT DE BRITO¹<br>169.663-7',
+                    '0-6': '1º SGT ROGÉRIO¹<br>156.973-2',
+                    '1-0': '1º SGT DE BRITO<br>169.663-7',
+                    '1-1': '2º SGT FLÁVIO<br>196.604-9',
+                    '1-2': '2º SGT FLÁVIO<br>196.604-9',
+                    '1-3': '2º SGT CORTEZ<br>203.094-2',
+                    '1-4': 'SD RENAN¹<br>241.497-0',
+                    '1-5': 'CB MIRANDA<br>224.213-3',
+                    '1-6': '3ºSGT PINHEIRO<br>203.221-0',
+                    '2-0': '2º SGT LUZIMARIO¹<br>196.713-4',
+                    '2-1': '2º SGT LUZIMARIO<br>196.713-4',
+                    '2-2': '3ºSGT JOSÉ AUDAIR<br>202.141-2',
+                    '2-3': '3ºSGT JOSÉ AUDAIR<br>202.141-2',
+                    '2-4': '2º SGT CUNHA<br>196.624-3',
+                    '2-5': '2º SGT LUZIMARIO<br>196.713-4',
+                    '2-6': '2º SGT ERIVANDE¹<br>196.724-0',
+                    '3-0': 'SD GONÇALVES¹<br>248.448-0',
+                    '3-1': 'CB MIRANDA<br>224.213-3',
+                    '3-2': '3ºSGT PINHEIRO<br>203.221-0',
+                    '3-3': 'SD AZEVEDO¹<br>243.290-0',
+                    '3-4': 'SD AZEVEDO¹<br>243.290-0',
+                    '3-5': 'SD RENAN¹<br>241.497-0',
+                    '3-6': 'SD ELI<br>241.687-5',
+                    '4-0': '2º SGT CUNHA<br>196.624-3',
+                    '4-1': '2º SGT ERIVANDE<br>196.724-0',
+                    '4-2': '2º SGT ERIVANDE<br>196.724-0',
+                    '4-3': '2º SGT FLÁVIO<br>196.604-9',
+                    '4-4': 'SD EDSON<br>241.662-0',
+                    '4-5': '2º SGT CUNHA¹<br>196.624-3',
+                    '4-6': 'SD JÚNIOR<br>248.426-9',
+                    '5-0': '2º SGT ERIVANDE<br>196.724-0',
+                    '5-1': '3ºSGT JOSÉ AUDAIR<br>202.141-2',
+                    '5-2': 'SD GILVAN<br>243.285-4',
+                    '5-3': 'SD GILVAN¹<br>243.285-4',
+                    '5-4': 'SD GILVAN¹<br>243.285-4',
+                    '5-5': '2º SGT ERIVANDE¹<br>196.724-0',
+                    '5-6': 'SD GILVAN<br>243.285-4',
+                    '6-0': 'SD EDSON<br>241.662-0',
+                    '6-1': 'SD LEONILDO<br>243.314-1',
+                    '6-3': 'SD RENAN<br>241.497-0',
+                    '6-4': 'SD JÚNIOR<br>248.426-9',
+                    '6-5': 'SD LEONILDO<br>243.314-1',
+                    '6-6': 'SD GONÇALVES<br>248.448-0',
+                    '7-0': 'SD AZEVEDO<br>243.290-0',
+                    '7-1': 'SD ALVES<br>135.078-1',
+                    '7-2': 'SD JÚNIOR<br>248.426-9',
+                    '7-3': 'SD JÚNIOR<br>248.426-9',
+                    '7-4': 'SD GONÇALVES¹<br>248.448-0',
+                    '7-5': 'SD ALVES¹<br>135.078-1',
+                    '7-6': 'SD ALVES¹<br>135.078-1'
+                }
+            },
+            {
+                titulo: 'SEMANA 4',
+                subtitulo: '20 – 26 de julho de 2026',
+                dias: ['SEG 20', 'TER 21', 'QUA 22', 'QUI 23', 'SEX 24', 'SÁB 25', 'DOM 26'],
+                funcoes: [
+                    { nome: 'Fisc. de Operações', guarnicao: 'fiscal' },
+                    { nome: 'CMT GU ABTS', guarnicao: 'outros' },
+                    { nome: 'Cond. VTR–ABTS 01', guarnicao: 'abts' },
+                    { nome: 'Op. Comb. a Incêndio', guarnicao: 'outros' },
+                    { nome: 'Condutor ABS', guarnicao: 'abs' },
+                    { nome: 'Cond. VTR – UR 11', guarnicao: 'ur' },
+                    { nome: 'Op. de Resgate', guarnicao: 'outros' },
+                    { nome: 'Op. de Resgate', guarnicao: 'outros' }
+                ],
+                celulas: {
+                    '0-0': '1º SGT DE BRITO<br>169.663-7',
+                    '0-1': '1º SGT DE BRITO<br>169.663-7',
+                    '0-2': '1º TEN. TERTULIANO¹¹<br>223.904-3',
+                    '0-3': '1º TEN. TERTULIANO¹¹<br>223.904-3',
+                    '0-4': '1º SGT DE BRITO¹<br>169.663-7',
+                    '0-5': '1º SGT DE BRITO¹<br>169.663-7',
+                    '0-6': '2º SGT FLÁVIO<br>196.604-9',
+                    '1-0': '2º SGT CORTEZ<br>203.094-2',
+                    '1-1': 'SD EDSON<br>241.662-0',
+                    '1-2': '2º SGT CUNHA¹<br>196.624-3',
+                    '1-3': '3ºSGT PINHEIRO<br>203.221-0',
+                    '1-4': '2º SGT CORTEZ<br>203.094-2',
+                    '1-5': 'SD EDSON<br>241.662-0',
+                    '1-6': 'CB MIRANDA<br>224.213-3',
+                    '2-0': '2º SGT CUNHA¹<br>196.624-3',
+                    '2-1': '2º SGT CUNHA<br>196.624-3',
+                    '2-2': '2º SGT LUZIMARIO<br>196.713-4',
+                    '2-3': '3ºSGT AUDAIR<br>201.523-4',
+                    '2-4': '2º SGT LUZIMARIO¹<br>196.713-4',
+                    '2-5': '2º SGT LUZIMARIO¹<br>196.713-4',
+                    '2-6': '2º SGT LUZIMARIO<br>196.713-4',
+                    '3-0': 'SD RENAN<br>241.497-0',
+                    '3-1': 'SD GONÇALVES¹<br>248.448-0',
+                    '3-2': 'SD AZEVEDO<br>243.290-0',
+                    '3-3': 'SD EDSON¹<br>241.662-0',
+                    '3-4': 'SD RENAN<br>241.497-0',
+                    '3-5': 'SD GONÇALVES¹<br>248.448-0',
+                    '3-6': 'SD LEONILDO<br>243.314-1',
+                    '4-0': '2º SGT FLÁVIO¹<br>196.604-9',
+                    '4-1': 'SD RENAN¹<br>241.497-0',
+                    '4-2': '3ºSGT AUDAIR<br>201.523-4',
+                    '4-3': 'SD V RIBEIRO<br>241.648-4',
+                    '4-4': '3ºSGT AUDAIR<br>201.523-4',
+                    '4-5': '2º SGT ERIVANDE<br>196.724-0',
+                    '4-6': '2º SGT ERIVANDE<br>196.724-0',
+                    '5-0': '2º SGT ERIVANDE¹<br>196.724-0',
+                    '5-1': '2º SGT FLÁVIO¹<br>196.604-9',
+                    '5-2': 'SD GILVAN¹<br>243.285-4',
+                    '5-3': 'SD GILVAN<br>243.285-4',
+                    '5-4': 'SD V RIBEIRO<br>241.648-4',
+                    '5-5': 'SD V RIBEIRO<br>241.648-4',
+                    '5-6': '3ºSGT JOSÉ AUDAIR<br>202.141-2',
+                    '6-0': 'SD AZEVEDO¹<br>243.290-0',
+                    '6-1': 'SD AZEVEDO<br>243.290-0',
+                    '6-2': 'SD LEONILDO<br>243.314-1',
+                    '6-3': 'SD ELI<br>241.687-5',
+                    '6-4': 'SD LEONILDO¹<br>243.314-1',
+                    '6-5': 'SD MARCELINO¹<br>213.342-3',
+                    '6-6': 'SD EDSON¹<br>241.662-0',
+                    '7-0': 'SD JÚNIOR<br>248.426-9',
+                    '7-1': 'SD JÚNIOR<br>248.426-9',
+                    '7-2': 'SD ALVES<br>135.078-1',
+                    '7-3': 'SD GONÇALVES<br>248.448-0',
+                    '7-4': 'SD GONÇALVES¹<br>248.448-0',
+                    '7-5': 'SD ALVES¹<br>135.078-1',
+                    '7-6': 'SD ALVES<br>135.078-1'
+                }
+            },
+            {
+                titulo: 'SEMANA 5',
+                subtitulo: '27 de julho – 02 de agosto de 2026',
+                dias: ['SEG 27', 'TER 28', 'QUA 29', 'QUI 30', 'SEX 31', 'SÁB 01', 'DOM 02'],
+                funcoes: [
+                    { nome: 'Fisc. de Operações', guarnicao: 'fiscal' },
+                    { nome: 'CMT GU ABTS', guarnicao: 'outros' },
+                    { nome: 'Cond. VTR–ABTS 01', guarnicao: 'abts' },
+                    { nome: 'Op. Comb. a Incêndio', guarnicao: 'outros' },
+                    { nome: 'Condutor ABS', guarnicao: 'abs' },
+                    { nome: 'Cond. VTR – UR 11', guarnicao: 'ur' },
+                    { nome: 'Op. de Resgate', guarnicao: 'outros' },
+                    { nome: 'Op. de Resgate', guarnicao: 'outros' }
+                ],
+                celulas: {
+                    '0-0': '2º SGT FLÁVIO<br>196.604-9',
+                    '0-1': '1º SGT DE BRITO<br>169.663-7',
+                    '0-2': '1º SGT DE BRITO<br>169.663-7',
+                    '0-3': '1º TEN. TERTULIANO¹¹<br>223.904-3',
+                    '0-4': '1º SGT DE BRITO¹<br>169.663-7',
+                    '1-0': '2º SGT ERIVANDE<br>196.724-0',
+                    '1-1': '2º SGT FLÁVIO<br>196.604-9',
+                    '1-2': 'SD RENAN¹<br>241.497-0',
+                    '1-3': 'CB MIRANDA<br>224.213-3',
+                    '1-4': '3ºSGT PINHEIRO<br>203.221-0',
+                    '2-0': '3ºSGT JOSÉ AUDAIR<br>202.141-2',
+                    '2-1': '3ºSGT JOSÉ AUDAIR<br>202.141-2',
+                    '2-2': '2º SGT LUZIMARIO¹<br>196.713-4',
+                    '2-3': '2º SGT LUZIMARIO<br>196.713-4',
+                    '2-4': '2º SGT LUZIMARIO¹<br>196.713-4',
+                    '3-0': '3ºSGT PINHEIRO<br>203.221-0',
+                    '3-1': '2º SGT CORTEZ<br>203.094-2',
+                    '3-2': 'SD AZEVEDO<br>243.290-0',
+                    '3-3': 'SD GONÇALVES¹<br>248.448-0',
+                    '3-4': 'SD ELI<br>241.687-5',
+                    '4-0': 'SD V RIBEIRO<br>241.648-4',
+                    '4-1': '2º SGT CUNHA¹<br>196.624-3',
+                    '4-2': '2º SGT CUNHA<br>196.624-3',
+                    '4-3': '2º SGT ERIVANDE¹<br>196.724-0',
+                    '4-4': '2º SGT ERIVANDE¹<br>196.724-0',
+                    '5-0': 'SD GILVAN<br>243.285-4',
+                    '5-1': 'SD V RIBEIRO<br>241.648-4',
+                    '5-2': 'SD V RIBEIRO<br>241.648-4',
+                    '5-4': 'SD GILVAN<br>243.285-4',
+                    '6-0': 'SD ELI<br>241.687-5',
+                    '6-1': 'SD RENAN<br>241.497-0',
+                    '6-2': 'SD EDSON<br>241.662-0',
+                    '6-3': 'SD AZEVEDO<br>243.290-0',
+                    '6-4': 'SD AZEVEDO¹<br>243.290-0',
+                    '7-0': 'SD GONÇALVES<br>248.448-0',
+                    '7-1': 'SD EDSON¹<br>241.662-0',
+                    '7-2': 'SD GONÇALVES¹<br>248.448-0',
+                    '7-3': 'SD ALVES<br>135.078-1',
+                    '7-4': 'SD GONÇALVES<br>248.448-0'
+                }
+            }
+        ];
+    }
+
+    // ===== RENDERIZAR SEMANAS =====
+    function renderizarSemanas() {
+        const container = document.getElementById('semanasContainer');
+        container.innerHTML = '';
+        
+        semanas.forEach((semana, idx) => {
+            const block = document.createElement('div');
+            block.className = 'week-block';
+            block.dataset.index = idx;
+            
+            const header = document.createElement('div');
+            header.className = 'week-header';
+            
+            const titulosDiv = document.createElement('div');
+            titulosDiv.className = 'week-titulos';
+            
+            const title = document.createElement('div');
+            title.className = 'week-title';
+            title.contentEditable = 'true';
+            title.textContent = semana.titulo;
+            title.addEventListener('input', function() {
+                semanas[idx].titulo = this.textContent;
+                salvarEstado();
+                atualizarIndicadores();
+            });
+            titulosDiv.appendChild(title);
+            
+            const subtitle = document.createElement('div');
+            subtitle.className = 'week-subtitle';
+            subtitle.contentEditable = 'true';
+            subtitle.textContent = semana.subtitulo;
+            subtitle.addEventListener('input', function() {
+                semanas[idx].subtitulo = this.textContent;
+                const novosDias = gerarDiasDoSubtitulo(this.textContent);
+                if (novosDias && novosDias.length === 7) {
+                    semanas[idx].dias = novosDias;
+                    salvarEstado();
+                    renderizarSemanas();
+                }
+                atualizarIndicadores();
+            });
+            titulosDiv.appendChild(subtitle);
+            
+            const actions = document.createElement('div');
+            actions.className = 'week-actions';
+            
+            const btnRemove = document.createElement('button');
+            btnRemove.className = 'btn-remover-semana';
+            btnRemove.innerHTML = '✕';
+            btnRemove.title = 'Remover semana';
+            btnRemove.onclick = function() { removerSemana(idx); };
+            
+            actions.appendChild(btnRemove);
+            header.appendChild(titulosDiv);
+            header.appendChild(actions);
+            block.appendChild(header);
+            
+            const tableWrap = document.createElement('div');
+            tableWrap.className = 'table-wrap';
+            
+            const table = document.createElement('table');
+            
+            const thead = document.createElement('thead');
+            const trHead = document.createElement('tr');
+            
+            const thFuncao = document.createElement('th');
+            thFuncao.textContent = 'FUNÇÃO';
+            thFuncao.contentEditable = 'true';
+            trHead.appendChild(thFuncao);
+            
+            semana.dias.forEach((dia, dIdx) => {
+                const th = document.createElement('th');
+                th.textContent = dia;
+                th.contentEditable = 'true';
+                if (dIdx >= 5) {
+                    th.classList.add('weekend-header');
+                }
+                th.addEventListener('input', function() {
+                    semanas[idx].dias[dIdx] = this.textContent;
+                    salvarEstado();
+                    atualizarIndicadores();
+                });
+                trHead.appendChild(th);
+            });
+            
+            const thActions = document.createElement('th');
+            thActions.style.width = '30px';
+            thActions.style.background = 'transparent';
+            thActions.style.borderBottom = 'none';
+            thActions.style.padding = '0';
+            trHead.appendChild(thActions);
+            
+            thead.appendChild(trHead);
+            table.appendChild(thead);
+            
+            const tbody = document.createElement('tbody');
+            
+            semana.funcoes.forEach((funcao, fIdx) => {
+                const tr = document.createElement('tr');
+                tr.className = 'tr-linha';
+                
+                const tdFuncao = document.createElement('td');
+                tdFuncao.textContent = funcao.nome;
+                tdFuncao.contentEditable = 'true';
+                
+                const guarnicao = funcao.guarnicao || 'outros';
+                if (guarnicao !== 'outros') {
+                    tdFuncao.classList.add(`guarnicao-${guarnicao}-funcao`);
+                } else {
+                    tdFuncao.classList.add('guarnicao-outros-funcao');
+                }
+                
+                tdFuncao.addEventListener('input', function() {
+                    const novoNome = this.textContent;
+                    semanas[idx].funcoes[fIdx].nome = novoNome;
+                    const novaGuarnicao = getGuarnicaoClasse(novoNome);
+                    semanas[idx].funcoes[fIdx].guarnicao = novaGuarnicao;
+                    salvarEstado();
+                    renderizarSemanas();
+                });
+                tr.appendChild(tdFuncao);
+                
+                semana.dias.forEach((dia, dIdx) => {
+                    const td = document.createElement('td');
+                    td.className = 'celula-editavel';
+                    td.contentEditable = 'true';
+                    
+                    const guarnicaoCelula = funcao.guarnicao || 'outros';
+                    if (guarnicaoCelula !== 'outros') {
+                        td.classList.add(`guarnicao-${guarnicaoCelula}`);
+                    }
+                    
+                    if (dIdx >= 5) {
+                        td.classList.add('weekend');
+                    }
+                    
+                    const key = `${fIdx}-${dIdx}`;
+                    if (semana.celulas[key]) {
+                        td.innerHTML = semana.celulas[key];
+                    }
+                    
+                    td.addEventListener('input', function() {
+                        const key = `${fIdx}-${dIdx}`;
+                        semanas[idx].celulas[key] = this.innerHTML;
+                        salvarEstado();
+                        marcarServicosExtra();
+                        criarAutocomplete(this);
+                        if (document.getElementById('buscaInput').value.trim() !== '') {
+                            realizarBusca();
+                        } else {
+                            atualizarIndicadores();
+                        }
+                    });
+                    
+                    td.addEventListener('blur', function() {
+                        const list = this.parentElement.querySelector('.autocomplete-list');
+                        if (list) {
+                            setTimeout(() => { list.style.display = 'none'; }, 200);
+                        }
+                    });
+                    
+                    td.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape') {
+                            const list = this.parentElement.querySelector('.autocomplete-list');
+                            if (list) list.style.display = 'none';
+                        }
+                    });
+                    
+                    tr.appendChild(td);
+                });
+                
+                const tdActions = document.createElement('td');
+                tdActions.className = 'td-actions';
+                
+                const actionsDiv = document.createElement('div');
+                actionsDiv.className = 'linha-actions';
+                
+                const btnAdd = document.createElement('button');
+                btnAdd.className = 'btn-acao-linha add';
+                btnAdd.textContent = '+';
+                btnAdd.title = 'Adicionar linha abaixo';
+                btnAdd.onclick = function(e) {
+                    e.stopPropagation();
+                    adicionarLinha(idx, fIdx);
+                };
+                actionsDiv.appendChild(btnAdd);
+                
+                const btnRemoveLinha = document.createElement('button');
+                btnRemoveLinha.className = 'btn-acao-linha remove';
+                btnRemoveLinha.textContent = '×';
+                btnRemoveLinha.title = 'Remover esta linha';
+                btnRemoveLinha.onclick = function(e) {
+                    e.stopPropagation();
+                    removerLinha(idx, fIdx);
+                };
+                actionsDiv.appendChild(btnRemoveLinha);
+                
+                tdActions.appendChild(actionsDiv);
+                tr.appendChild(tdActions);
+                
+                tbody.appendChild(tr);
+            });
+            
+            table.appendChild(tbody);
+            tableWrap.appendChild(table);
+            block.appendChild(tableWrap);
+            
+            const legendaSemana = document.createElement('div');
+            legendaSemana.className = 'week-legenda';
+            legendaSemana.innerHTML = `
+                <span class="leg-item"><span class="leg-cor" style="background:#e3f0ff; border-color:#3b7bb7;"></span> Fiscal</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#e6f5ec; border-color:#2e7d5e;"></span> ABTS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#fff8e1; border-color:#f5a623;"></span> ABS</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#f3e5f5; border-color:#7b1fa2;"></span> UR</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span style="color:#c62828; font-weight:700;">🔴 Texto vermelho</span> = Extra (¹ ou ¹¹)</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffcdd2; border-color:#ef5350; border-width:2px;"></span> Busca ativa</span>
+                <span class="legenda-divider">|</span>
+                <span class="leg-item"><span class="leg-cor" style="background:#ffffff; border-color:#b0b8c8;"></span> Demais funções</span>
+            `;
+            block.appendChild(legendaSemana);
+            
+            const assinaturaSemana = document.createElement('div');
+            assinaturaSemana.className = 'week-assinatura';
+            assinaturaSemana.innerHTML = `
+                <div class="linha"></div>
+                <div class="nome" contenteditable="true">Thiago Alexandre Tertuliano da Cunha – 1º Ten. QOCBM</div>
+                <div class="cargo" contenteditable="true">Comandante - 2º SGB / 4º GB - Currais Novos</div>
+            `;
+            block.appendChild(assinaturaSemana);
+            
+            container.appendChild(block);
+        });
+        
+        setTimeout(() => {
+            marcarServicosExtra();
+            atualizarIndicadores();
+            aplicarEstadoEdicao();
+            atualizarBotaoUndo();
+        }, 50);
+    }
+
+    // ===== AUTO-COMPLETAR =====
+    function criarAutocomplete(celula) {
+        if (!edicaoLiberada) return;
+        
+        const container = celula.parentElement;
+        let list = container.querySelector('.autocomplete-list');
+        if (!list) {
+            list = document.createElement('div');
+            list.className = 'autocomplete-list';
+            container.style.position = 'relative';
+            container.appendChild(list);
+        }
+        
+        const texto = celula.textContent.trim().toLowerCase();
+        if (texto.length < 1) {
+            list.style.display = 'none';
+            return;
+        }
+        
+        const listaMilitares = getMilitaresParaAutoComplete();
+        const matches = listaMilitares.filter(m => 
+            m.nome.toLowerCase().includes(texto) || 
+            m.registro.includes(texto)
+        );
+        
+        if (matches.length === 0) {
+            list.style.display = 'none';
+            return;
+        }
+        
+        list.innerHTML = '';
+        list.style.display = 'block';
+        list.style.position = 'absolute';
+        list.style.top = '100%';
+        list.style.left = '0';
+        list.style.width = '100%';
+        list.style.minWidth = '220px';
+        
+        matches.slice(0, 8).forEach(m => {
+            const item = document.createElement('div');
+            item.className = 'autocomplete-item';
+            const motoristaIcon = m.motorista ? ' 🚒' : '';
+            item.innerHTML = `<span class="nome-militar">${m.nome}</span> <span class="registro-militar">${m.registro}</span><span class="motorista-icon">${motoristaIcon}</span>`;
+            item.addEventListener('mousedown', function(e) {
+                e.preventDefault();
+                const temExtra = m.nome.includes('¹');
+                const nomeBase = m.nome.replace('¹', '');
+                const usarExtra = texto.includes('¹') || temExtra;
+                const nomeFinal = usarExtra ? `${nomeBase}¹` : nomeBase;
+                celula.textContent = nomeFinal + '\n' + m.registro;
+                const event = new Event('input', { bubbles: true });
+                celula.dispatchEvent(event);
+                list.style.display = 'none';
+                celula.focus();
+            });
+            list.appendChild(item);
+        });
+    }
+
+    // ===== ADICIONAR LINHA =====
+    function adicionarLinha(semanaIdx, funcaoIdx) {
+        if (!edicaoLiberada) return;
+        
+        const semana = semanas[semanaIdx];
+        semana.funcoes.splice(funcaoIdx + 1, 0, {
+            nome: 'Nova Função',
+            guarnicao: 'outros'
+        });
+        
+        const novasCelulas = {};
+        Object.keys(semana.celulas).forEach(key => {
+            const [fIdx, dIdx] = key.split('-').map(Number);
+            if (fIdx <= funcaoIdx) {
+                novasCelulas[key] = semana.celulas[key];
+            } else {
+                novasCelulas[`${fIdx + 1}-${dIdx}`] = semana.celulas[key];
+            }
+        });
+        semana.celulas = novasCelulas;
+        
+        salvarEstado();
+        renderizarSemanas();
+        if (document.getElementById('buscaInput').value.trim() !== '') {
+            realizarBusca();
+        }
+    }
+
+    // ===== REMOVER LINHA =====
+    function removerLinha(semanaIdx, funcaoIdx) {
+        if (!edicaoLiberada) return;
+        
+        if (semanas[semanaIdx].funcoes.length <= 1) {
+            alert('Não é possível remover a última linha da semana.');
+            return;
+        }
+        
+        const semana = semanas[semanaIdx];
+        semana.funcoes.splice(funcaoIdx, 1);
+        
+        const novasCelulas = {};
+        Object.keys(semana.celulas).forEach(key => {
+            const [fIdx, dIdx] = key.split('-').map(Number);
+            if (fIdx < funcaoIdx) {
+                novasCelulas[key] = semana.celulas[key];
+            } else if (fIdx > funcaoIdx) {
+                novasCelulas[`${fIdx - 1}-${dIdx}`] = semana.celulas[key];
+            }
+        });
+        semana.celulas = novasCelulas;
+        
+        salvarEstado();
+        renderizarSemanas();
+        if (document.getElementById('buscaInput').value.trim() !== '') {
+            realizarBusca();
+        }
+    }
+
+    // ===== ADICIONAR SEMANA =====
+    function adicionarSemana() {
+        if (!edicaoLiberada) return;
+        
+        const idx = semanas.length;
+        const num = idx + 1;
+        const inicio = 27 + (idx - 4) * 7;
+        const dias = [];
+        for (let i = 0; i < 7; i++) {
+            const dia = inicio + i;
+            const diaNum = dia > 31 ? dia - 31 : dia;
+            dias.push(`${diasSemana[i]} ${String(diaNum).padStart(2,'0')}`);
+        }
+        
+        semanas.push({
+            titulo: `SEMANA ${num}`,
+            subtitulo: `${dias[0].split(' ')[1]} – ${dias[6].split(' ')[1]} de ${dias[0].includes('ago') ? 'agosto' : 'julho'} de 2026`,
+            dias: dias,
+            funcoes: [
+                { nome: 'Fisc. de Operações', guarnicao: 'fiscal' },
+                { nome: 'CMT GU ABTS', guarnicao: 'outros' },
+                { nome: 'Cond. VTR–ABTS 01', guarnicao: 'abts' },
+                { nome: 'Op. Comb. a Incêndio', guarnicao: 'outros' },
+                { nome: 'Condutor ABS', guarnicao: 'abs' },
+                { nome: 'Cond. VTR – UR 11', guarnicao: 'ur' },
+                { nome: 'Op. de Resgate', guarnicao: 'outros' },
+                { nome: 'Op. de Resgate', guarnicao: 'outros' }
+            ],
+            celulas: {}
+        });
+        salvarEstado();
+        renderizarSemanas();
+        if (document.getElementById('buscaInput').value.trim() !== '') {
+            realizarBusca();
+        }
+    }
+
+    // ===== REMOVER SEMANA =====
+    function removerSemana(idx) {
+        if (!edicaoLiberada) return;
+        
+        if (semanas.length <= 1) {
+            alert('Não é possível remover a última semana.');
+            return;
+        }
+        if (confirm(`Deseja remover a semana ${idx+1}?`)) {
+            semanas.splice(idx, 1);
+            salvarEstado();
+            renderizarSemanas();
+            if (document.getElementById('buscaInput').value.trim() !== '') {
+                realizarBusca();
+            }
+        }
+    }
+
+    // ===== MARCAR SERVIÇOS EXTRA =====
+    function marcarServicosExtra() {
+        document.querySelectorAll('.celula-editavel').forEach(cel => {
+            const texto = cel.textContent;
+            cel.classList.toggle('servico-extra', texto && (texto.includes('¹') || texto.includes('¹¹')));
+        });
+    }
+
+    // ===== BUSCA =====
+    function realizarBusca() {
+        const termo = document.getElementById('buscaInput').value.trim().toLowerCase();
+        document.querySelectorAll('.destaque-busca').forEach(el => el.classList.remove('destaque-busca'));
+        marcarServicosExtra();
+        if (!termo) { document.getElementById('resultadoBusca').textContent = '🔍'; atualizarIndicadores(); return; }
+        let encontrados = 0;
+        document.querySelectorAll('.celula-editavel').forEach(cel => {
+            if (cel.textContent.toLowerCase().trim().includes(termo)) {
+                cel.classList.add('destaque-busca');
+                encontrados++;
+            }
+        });
+        document.getElementById('resultadoBusca').textContent = encontrados ? `✅${encontrados}` : '❌0';
+        atualizarIndicadores();
+    }
+
+    // ===== INDICADORES =====
+    function atualizarIndicadores() {
+        const celulas = document.querySelectorAll('.celula-editavel');
+        let preenchidas = 0, extras = 0, folgas = 0, moto = 0;
+        const militaresSet = new Set();
+        celulas.forEach(cel => {
+            const texto = cel.textContent.trim();
+            if (texto) {
+                preenchidas++;
+                if (texto.includes('¹') || texto.includes('¹¹')) extras++;
+                const nome = texto.split('\n')[0].trim().replace(/[¹¹]/g, '').trim();
+                const m = militares.find(m => m.nome.replace(/[¹¹]/g, '').trim() === nome);
+                if (m && m.motorista) moto++;
+                if (nome && nome.length > 2) militaresSet.add(nome);
+            } else folgas++;
+        });
+        document.getElementById('totalVagas').textContent = preenchidas;
+        document.getElementById('totalExtras').textContent = extras;
+        document.getElementById('totalFolgas').textContent = folgas;
+        document.getElementById('totalMoto').textContent = moto;
+        document.getElementById('totalMilitares').textContent = militaresSet.size;
+    }
+
+    function limparBusca() {
+        document.getElementById('buscaInput').value = '';
+        document.getElementById('resultadoBusca').textContent = '🔍';
+        document.querySelectorAll('.destaque-busca').forEach(el => el.classList.remove('destaque-busca'));
+        marcarServicosExtra();
+        atualizarIndicadores();
+    }
+
+    // ===== RESUMO =====
+    function abrirResumo() {
+        const modal = document.getElementById('modalResumo');
+        const conteudo = document.getElementById('resumoConteudo');
+        const resumo = {};
+        semanas.forEach(semana => {
+            Object.keys(semana.celulas).forEach(key => {
+                const cel = semana.celulas[key];
+                if (!cel) return;
+                const linhas = cel.split('<br>');
+                if (linhas.length < 2) return;
+                const nomeCompleto = linhas[0].trim();
+                const registro = linhas[1].trim();
+                const nomeLimpo = nomeCompleto.replace(/[¹¹]/g, '').trim();
+                const isExtra = nomeCompleto.includes('¹') || nomeCompleto.includes('¹¹');
+                const m = militares.find(m => m.nome.replace(/[¹¹]/g, '').trim() === nomeLimpo);
+                const chave = `${nomeLimpo}|${registro}`;
+                if (!resumo[chave]) resumo[chave] = { nome: nomeLimpo, registro, ordinario: 0, extra: 0, motorista: m ? m.motorista : false };
+                isExtra ? resumo[chave].extra++ : resumo[chave].ordinario++;
+            });
+        });
+        const lista = Object.values(resumo).sort((a, b) => a.nome.localeCompare(b.nome));
+        if (!lista.length) {
+            conteudo.innerHTML = '<p style="text-align:center;color:#5b6f89;padding:30px;">Nenhum dado encontrado.</p>';
+        } else {
+            let html = `<table class="resumo-tabela"><thead><tr><th>Militar</th><th>Registro</th><th style="text-align:center;">Ordinários</th><th style="text-align:center;">Extras</th><th style="text-align:center;">Total</th><th style="text-align:center;">🚒</th></tr></thead><tbody>`;
+            let totalOrd = 0, totalExt = 0;
+            lista.forEach(item => {
+                const total = item.ordinario + item.extra;
+                totalOrd += item.ordinario;
+                totalExt += item.extra;
+                html += `<tr><td><strong>${item.nome}</strong></td><td>${item.registro}</td><td style="text-align:center;" class="num-ordinario">${item.ordinario}</td><td style="text-align:center;" class="num-extra">${item.extra}</td><td style="text-align:center;font-weight:700;">${total}</td><td style="text-align:center;">${item.motorista ? '🚒' : '-'}</td></tr>`;
+            });
+            html += `<tr class="total"><td><strong>TOTAL</strong></td><td>-</td><td style="text-align:center;">${totalOrd}</td><td style="text-align:center;">${totalExt}</td><td style="text-align:center;">${totalOrd + totalExt}</td><td style="text-align:center;">-</td></tr></tbody></table>`;
+            conteudo.innerHTML = html;
+        }
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function fecharResumo() {
+        document.getElementById('modalResumo').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', function(e) {
+        if (e.target === document.getElementById('modalResumo')) fecharResumo();
+        if (e.target === document.getElementById('modalSenha')) fecharModalSenha();
+        if (e.target === document.getElementById('modalGerenciar')) fecharGerenciar();
+    });
+
+    // ===== TECLAS DE ATALHO =====
+    document.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); if (e.shiftKey) refazer(); else desfazer(); }
+        if ((e.ctrlKey || e.metaKey) && e.key === 'y') { e.preventDefault(); refazer(); }
+        if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); salvarDados(); }
+    });
+
+    // ===== INICIALIZAÇÃO =====
+    document.addEventListener('DOMContentLoaded', function() {
+        carregarDadosIniciais();
+        salvarEstado();
+        renderizarSemanas();
+        setTimeout(aplicarEstadoEdicao, 200);
+
+        document.getElementById('buscaInput').addEventListener('input', realizarBusca);
+        document.getElementById('buscaInput').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') realizarBusca();
+        });
+
+        document.addEventListener('input', function(e) {
+            if (e.target.classList && e.target.classList.contains('celula-editavel')) {
+                marcarServicosExtra();
+                if (document.getElementById('buscaInput').value.trim()) realizarBusca();
+                else atualizarIndicadores();
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            document.querySelectorAll('.autocomplete-list').forEach(list => {
+                if (!list.parentElement.contains(e.target)) list.style.display = 'none';
+            });
+        });
+    });
+
+    // ===== EXPORTAR FUNÇÕES =====
+    window.adicionarLinha = adicionarLinha;
+    window.removerLinha = removerLinha;
+    window.adicionarSemana = adicionarSemana;
+    window.removerSemana = removerSemana;
+    window.limparBusca = limparBusca;
+    window.realizarBusca = realizarBusca;
+    window.abrirResumo = abrirResumo;
+    window.fecharResumo = fecharResumo;
+    window.toggleEdicao = toggleEdicao;
+    window.validarSenha = validarSenha;
+    window.fecharModalSenha = fecharModalSenha;
+    window.abrirGerenciar = abrirGerenciar;
+    window.fecharGerenciar = fecharGerenciar;
+    window.adicionarMilitar = adicionarMilitar;
+    window.editarMilitar = editarMilitar;
+    window.cancelarEdicao = cancelarEdicao;
+    window.toggleMotorista = toggleMotorista;
+    window.removerMilitar = removerMilitar;
+    window.renderizarListaMilitares = renderizarListaMilitares;
+    window.desfazer = desfazer;
+    window.refazer = refazer;
+    window.salvarDados = salvarDados;
+    window.baixarHTML = baixarHTML;
+</script>
+
+
+</body></html>
